@@ -60,7 +60,7 @@ public class HotelCardViewModel
         };
     }
 
-    private static string CurrencySymbol(string currency) => currency switch
+    public static string CurrencySymbol(string currency) => currency switch
     {
         "EUR" => "€",
         "USD" => "$",

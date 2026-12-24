@@ -9,7 +9,7 @@
     ViewData["PriceMeta"] = $"{search.Nights} gece, {Model.GuestsText.ToLower(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))}";
 
     var listUrl = Url.Action("HotelList");
-    string PageUrl(int page) => $"{listUrl}{Model.QueryForPage(page)}";
+    string PageUrl(int pageNumber) => $"{listUrl}{Model.QueryForPage(pageNumber)}";
     var firstVisible = Model.VisiblePages.FirstOrDefault();
     var lastVisible = Model.VisiblePages.LastOrDefault();
 
@@ -131,12 +131,12 @@
 
             @if (Model.HasError)
             {
-                <!-- API'ye ulaşılamadı / limit doldu -->
+                @* API'ye ulaşılamadı / limit doldu *@
                 <partial name="_EmptyState" model="errorState" />
             }
             else
             {
-                <!-- Results Toolbar -->
+                @* Results Toolbar *@
                 <div class="results-toolbar">
                     <div class="results-count">
                         <h2>@search.City için <strong>@Model.TotalRecordsText konaklama</strong> bulundu</h2>
@@ -160,14 +160,14 @@
                     }
                 </div>
 
-                @if (Model.IsEmpty)
+                if (Model.IsEmpty)
                 {
-                    <!-- API'den sonuç dönmedi -->
+                    @* API'den sonuç dönmedi *@
                     <partial name="_EmptyState" model="emptyState" />
                 }
                 else
                 {
-                    <!-- Hotel Results -->
+                    @* Hotel Results *@
                     <div class="hotel-list">
                         @foreach (var hotel in Model.Hotels)
                         {
@@ -175,8 +175,8 @@
                         }
                     </div>
 
-                    <!-- Pagination -->
-                    @if (Model.TotalPages > 1)
+                    @* Pagination *@
+                    if (Model.TotalPages > 1)
                     {
                         <nav class="pagination-wrap" aria-label="Sonuç sayfaları">
                             <span class="pagination-info">Sayfa @search.Page / @Model.TotalPages</span>
@@ -188,22 +188,22 @@
                                 @if (firstVisible > 1)
                                 {
                                     <li class="page-item"><a class="page-link" href="@PageUrl(1)">1</a></li>
-                                    @if (firstVisible > 2)
+                                    if (firstVisible > 2)
                                     {
                                         <li class="page-item disabled"><span class="page-link">…</span></li>
                                     }
                                 }
 
-                                @foreach (var page in Model.VisiblePages)
+                                @foreach (var pageNumber in Model.VisiblePages)
                                 {
-                                    <li class="page-item @(page == search.Page ? "active" : null)" aria-current="@(page == search.Page ? "page" : null)">
-                                        <a class="page-link" href="@PageUrl(page)">@page</a>
+                                    <li class="page-item @(pageNumber == search.Page ? "active" : null)" aria-current="@(pageNumber == search.Page ? "page" : null)">
+                                        <a class="page-link" href="@PageUrl(pageNumber)">@pageNumber</a>
                                     </li>
                                 }
 
                                 @if (lastVisible < Model.TotalPages)
                                 {
-                                    @if (lastVisible < Model.TotalPages - 1)
+                                    if (lastVisible < Model.TotalPages - 1)
                                     {
                                         <li class="page-item disabled"><span class="page-link">…</span></li>
                                     }
