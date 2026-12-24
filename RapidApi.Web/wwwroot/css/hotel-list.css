@@ -1,4 +1,11 @@
+/* =========================================================
+   Lagoona - Otel Listesi Stilleri (hotel-list.css)
+   Kaynak: hotel-list-tek-dosya.html <style> bloğu (sayfaya özel kısımlar).
+   Header, footer ve renk değişkenleri site.css'te.
+   Filtre paneli ve liste/grid görünüm butonları case dışı olduğu için yok.
+   ========================================================= */
 
+/* Liste sayfasının zemini açık gri (tasarımdaki gibi) */
 body {
     background: var(--sf-bg-soft);
 }
@@ -652,4 +659,25 @@ body {
     .pagination-wrap {
         flex-direction: column-reverse;
     }
+}
+
+/* ---------- Düzeltme (Aşama 8): dar masaüstü ekranlar ---------- */
+/* Arama özeti tek satırda kalsın; arama butonu alt satıra düşmesin */
+@media (min-width: 992px) {
+    .summary-panel .row {
+        flex-wrap: nowrap;
+    }
+
+    .summary-panel .row > [class*="col-"] {
+        min-width: 0;
+    }
+}
+
+.summary-input[type="date"] {
+    min-width: 0;
+}
+
+/* "Henüz puan yok" iki satıra bölünmesin */
+.rating-text strong {
+    white-space: nowrap;
 }
