@@ -1,0 +1,482 @@
+@model HotelDetailViewModel
+@{
+    var search = Model.Search;
+    ViewData["Title"] = Model.HasError ? "Otel Detayı" : Model.Name;
+
+    // Galeri: en fazla 5 fotoğraf. 5'ten azsa CSS düzeni ona göre değişir
+    var galleryCount = Math.Min(Model.PhotoUrls.Count, 5);
+    var galleryClass = galleryCount is > 0 and < 5 ? $"gallery-count-{galleryCount}" : null;
+    var hiddenPhotoCount = Model.PhotoUrls.Count - 4;   // 5. kutunun üstündeki "+N Fotoğraf"
+
+    var errorState = new EmptyStateViewModel(
+        "bi-wifi-off", "Otel bilgileri getirilemedi", Model.ErrorMessage ?? string.Empty, IsError: true,
+        ButtonText: "Listeye dön", ButtonUrl: Model.ListUrl);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/hotel-detail.css" asp-append-version="true" />
+}
+
+@* Razor: HotelId ve arama bilgileri data-* özelliklerinde tutulur *@
+<main class="hotel-page"
+      data-hotel-id="@Model.Id"
+      data-city="@search.City"
+      data-checkin="@search.CheckIn.ToString("yyyy-MM-dd")" data-checkout="@search.CheckOut.ToString("yyyy-MM-dd")"
+      data-currency="@search.Currency">
+
+    <div class="container">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb sf-breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="@Model.ListUrl">Oteller</a></li>
+                <li class="breadcrumb-item"><a href="@Model.ListUrl">@search.City</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@(Model.HasError ? "Otel Detayı" : Model.Name)</li>
+            </ol>
+        </nav>
+
+        @if (Model.HasError)
+        {
+            <partial name="_EmptyState" model="errorState" />
+        }
+        else
+        {
+            <div class="hotel-content">
+
+                <!-- Hotel Heading -->
+                <section class="hotel-heading">
+                    <div class="heading-main">
+                        <h1 class="hotel-title">@Model.Name</h1>
+                        @if (Model.Stars > 0)
+                        {
+                            <div class="hotel-stars">
+                                <span class="stars" aria-label="@Model.Stars yıldız">@(new string('★', Model.Stars))</span>
+                                <span class="stars-text">@Model.Stars Yıldızlı Otel</span>
+                            </div>
+                        }
+                        <p class="hotel-address">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>@Model.AddressText</span>
+                            <a href="#location" class="map-link">Haritada Göster</a>
+                        </p>
+                    </div>
+
+                    <div class="heading-side">
+                        <div class="heading-rating">
+                            <div class="rating-text">
+                                <strong>@Model.ScoreWord</strong>
+                                <span>@Model.ReviewCountText</span>
+                            </div>
+                            @if (Model.HasReview)
+                            {
+                                <span class="rating-score rating-score-lg">@Model.ScoreText</span>
+                            }
+                            else
+                            {
+                                <span class="rating-score rating-score-lg is-new" aria-hidden="true"><i class="bi bi-stars"></i></span>
+                            }
+                        </div>
+                        <div class="heading-actions">
+                            <button type="button" class="icon-btn fav-btn" aria-label="Favorilere ekle"><i class="bi bi-heart"></i></button>
+                            <button type="button" class="icon-btn" aria-label="Paylaş"><i class="bi bi-share"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hotel Gallery: API'deki oda fotoğrafları, [0] büyük, [1]-[4] küçük -->
+                <section class="hotel-gallery @galleryClass" aria-label="Otel fotoğrafları">
+                    @if (galleryCount == 0)
+                    {
+                        <div class="gallery-item gallery-empty">
+                            <i class="bi bi-image"></i>
+                            <span>Bu otel için fotoğraf bulunmuyor</span>
+                        </div>
+                    }
+                    @for (var i = 0; i < galleryCount; i++)
+                    {
+                        var isMain = i == 0;
+                        var isMore = i == 4 && hiddenPhotoCount > 1;
+
+                        <a href="#hotelPhotos" class="gallery-item @(isMain ? "gallery-main" : null) @(isMore ? "gallery-more" : null)">
+                            <img src="@Model.PhotoUrls[i]" alt="@Model.Name fotoğraf @(i + 1)" loading="@(isMain ? "eager" : "lazy")">
+                            @if (isMore)
+                            {
+                                <span class="gallery-overlay"><i class="bi bi-images"></i> +@hiddenPhotoCount Fotoğraf</span>
+                            }
+                            else if (!isMain)
+                            {
+                                <span class="gallery-tag">Oda</span>
+                            }
+                        </a>
+                    }
+                </section>
+
+                <div class="row g-4 g-xl-5 detail-layout">
+
+                    <!-- Sol kolon: detay içerikleri -->
+                    <div class="col-lg-8">
+
+                        <!-- Hotel About: ④ get-description -->
+                        <section class="detail-block" id="about">
+                            <h2 class="block-title">Otel Hakkında</h2>
+                            <div class="about-text">
+                                @if (Model.DescriptionParagraphs.Count == 0)
+                                {
+                                    <p>Bu otel için henüz bir açıklama girilmemiş.</p>
+                                }
+                                @foreach (var paragraph in Model.DescriptionParagraphs)
+                                {
+                                    <p>@paragraph</p>
+                                }
+                            </div>
+
+                            @* Statik (tasarımdaki gibi) *@
+                            <ul class="tag-list">
+                                <li><i class="bi bi-buildings"></i> Şehir Merkezi</li>
+                                <li><i class="bi bi-pin-map"></i> Merkezi Konum</li>
+                                <li><i class="bi bi-briefcase"></i> İş Seyahati İçin Uygun</li>
+                                <li><i class="bi bi-people"></i> Çiftler İçin Popüler</li>
+                            </ul>
+
+                            @if (Model.ImportantInfo.Count > 0)
+                            {
+                                <div class="important-info">
+                                    <h3><i class="bi bi-info-circle"></i> Önemli Bilgiler</h3>
+                                    <ul>
+                                        @foreach (var info in Model.ImportantInfo)
+                                        {
+                                            <li>@info</li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                        </section>
+
+                        <!-- Facilities: ③ facilities_block -->
+                        <section class="detail-block" id="facilities">
+                            <h2 class="block-title">Popüler Özellikler</h2>
+                            @if (Model.Facilities.Count == 0)
+                            {
+                                <p class="block-text">Bu otel için özellik bilgisi bulunmuyor.</p>
+                            }
+                            <div class="row g-3 facility-grid">
+                                @foreach (var facility in Model.Facilities)
+                                {
+                                    <div class="col-6 col-md-4">
+                                        <div class="facility-item">
+                                            <span class="facility-icon"><i class="bi @facility.Icon"></i></span>
+                                            <span class="facility-text"><strong>@facility.Name</strong></span>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </section>
+
+                        <!-- Location: adres ve merkeze uzaklık ③'ten, harita ve yakın yerler statik -->
+                        <section class="detail-block" id="location">
+                            <h2 class="block-title">Otel Konumu</h2>
+                            <div class="location-card">
+                                <div class="map-placeholder" aria-label="Otel konumu haritası" role="img">
+                                    <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <rect width="800" height="300" fill="#EAF3F1"/>
+                                        <rect x="40" y="30" width="150" height="90" rx="14" fill="#D7EEDF"/>
+                                        <rect x="590" y="190" width="170" height="80" rx="14" fill="#D7EEDF"/>
+                                        <path d="M0 250 C 200 230, 330 280, 520 240 S 760 220, 800 235" stroke="#C6E4EC" stroke-width="16" fill="none"/>
+                                        <g stroke="#FFFFFF" stroke-linecap="round" fill="none">
+                                            <path d="M0 150 L800 130" stroke-width="18"/>
+                                            <path d="M260 0 L320 300" stroke-width="16"/>
+                                            <path d="M560 0 L500 300" stroke-width="14"/>
+                                            <path d="M0 60 L260 80 L560 40 L800 70" stroke-width="10"/>
+                                            <path d="M320 210 L800 200" stroke-width="10"/>
+                                            <path d="M110 300 L180 150" stroke-width="8"/>
+                                            <path d="M660 0 L700 130" stroke-width="8"/>
+                                        </g>
+                                        <g fill="#DCE9E6">
+                                            <rect x="340" y="60" width="70" height="55" rx="8"/>
+                                            <rect x="420" y="55" width="110" height="60" rx="8"/>
+                                            <rect x="340" y="160" width="140" height="35" rx="8"/>
+                                            <rect x="590" y="80" width="60" height="40" rx="8"/>
+                                            <rect x="40" y="170" width="110" height="50" rx="8"/>
+                                        </g>
+                                        <path d="M420 0 L440 300" stroke="#B5CCC8" stroke-width="4" stroke-dasharray="10 8"/>
+                                        <circle cx="436" cy="118" r="7" fill="#6B8590"/>
+                                        <circle cx="210" cy="95" r="7" fill="#6B8590"/>
+                                        <circle cx="610" cy="215" r="7" fill="#6B8590"/>
+                                    </svg>
+                                    <div class="map-pin">
+                                        <span class="map-pin-label">@Model.Name</span>
+                                        <i class="bi bi-geo-alt-fill"></i>
+                                    </div>
+                                </div>
+
+                                <div class="location-body">
+                                    <p class="location-address">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <span>
+                                            @Model.AddressText
+                                            @if (Model.DistanceText.Length > 0)
+                                            {
+                                                <small class="d-block text-muted">@Model.DistanceText</small>
+                                            }
+                                            <a href="@Model.MapUrl" class="map-link" target="_blank" rel="noopener">Google Haritalar'da aç</a>
+                                        </span>
+                                    </p>
+
+                                    @* Statik (tasarımdaki gibi) *@
+                                    <ul class="nearby-list">
+                                        <li><span><i class="bi bi-train-front"></i> Milano Centrale</span><strong>450 m</strong></li>
+                                        <li><span><i class="bi bi-bag"></i> Corso Buenos Aires</span><strong>1,2 km</strong></li>
+                                        <li><span><i class="bi bi-bank"></i> Duomo di Milano</span><strong>2,8 km</strong></li>
+                                        <li><span><i class="bi bi-palette"></i> Brera</span><strong>2,4 km</strong></li>
+                                        <li><span><i class="bi bi-airplane"></i> Malpensa Havalimanı</span><strong>48 km</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Rooms: başlıktaki tarih/misafir aramadan, oda kartları statik -->
+                        <section class="detail-block" id="rooms">
+                            <div class="block-head">
+                                <h2 class="block-title">Uygun Odalar</h2>
+                                <p class="block-text">@Model.CheckInText - @Model.CheckOutText · @search.Nights Gece · @Model.GuestsText</p>
+                            </div>
+
+                            <div class="room-list">
+
+                                <article class="room-card" data-room-id="R-201">
+                                    <div class="room-media">
+                                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&q=80&auto=format&fit=crop"
+                                             alt="Standard Double Room" loading="lazy">
+                                    </div>
+                                    <div class="room-info">
+                                        <h3 class="room-name">Standard Double Room</h3>
+                                        <ul class="room-specs">
+                                            <li><i class="bi bi-moon-stars"></i> 1 çift kişilik yatak</li>
+                                            <li><i class="bi bi-person"></i> 2 yetişkin</li>
+                                            <li><i class="bi bi-arrows-angle-expand"></i> 22 m²</li>
+                                        </ul>
+                                        <ul class="room-perks">
+                                            <li><i class="bi bi-wifi"></i> Ücretsiz Wi-Fi</li>
+                                            <li><i class="bi bi-snow"></i> Klima</li>
+                                        </ul>
+                                        <span class="policy-text"><i class="bi bi-info-circle"></i> İade edilmez</span>
+                                    </div>
+                                    <div class="room-price">
+                                        <span class="price-meta">3 gece için</span>
+                                        <span class="price">€428</span>
+                                        <span class="price-note">+ €48 vergi ve ücret</span>
+                                        <button type="button" class="btn btn-primary-sf w-100">Odayı Seç</button>
+                                    </div>
+                                </article>
+
+                                <article class="room-card room-card-featured" data-room-id="R-305">
+                                    <div class="room-media">
+                                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=700&q=80&auto=format&fit=crop"
+                                             alt="Superior Room" loading="lazy">
+                                        <span class="media-badge">En Çok Tercih Edilen</span>
+                                    </div>
+                                    <div class="room-info">
+                                        <h3 class="room-name">Superior Room</h3>
+                                        <ul class="room-specs">
+                                            <li><i class="bi bi-moon-stars"></i> 1 büyük çift kişilik yatak</li>
+                                            <li><i class="bi bi-people"></i> 2 yetişkin + 1 çocuk</li>
+                                            <li><i class="bi bi-arrows-angle-expand"></i> 28 m²</li>
+                                        </ul>
+                                        <ul class="room-perks">
+                                            <li><i class="bi bi-buildings"></i> Şehir manzarası</li>
+                                            <li class="perk-positive"><i class="bi bi-cup-hot"></i> Kahvaltı dahil</li>
+                                        </ul>
+                                        <span class="policy-text"><i class="bi bi-info-circle"></i> Girişten 3 gün öncesine kadar iptal</span>
+                                    </div>
+                                    <div class="room-price">
+                                        <span class="price-meta">3 gece için</span>
+                                        <span class="price">€512</span>
+                                        <span class="price-note">+ €48 vergi ve ücret</span>
+                                        <button type="button" class="btn btn-primary-sf w-100">Odayı Seç</button>
+                                    </div>
+                                </article>
+
+                                <article class="room-card" data-room-id="R-512">
+                                    <div class="room-media">
+                                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=80&auto=format&fit=crop"
+                                             alt="Junior Suite" loading="lazy">
+                                    </div>
+                                    <div class="room-info">
+                                        <h3 class="room-name">Junior Suite</h3>
+                                        <ul class="room-specs">
+                                            <li><i class="bi bi-moon-stars"></i> King Size yatak</li>
+                                            <li><i class="bi bi-people"></i> 3 kişiye kadar</li>
+                                            <li><i class="bi bi-arrows-angle-expand"></i> 38 m²</li>
+                                        </ul>
+                                        <ul class="room-perks">
+                                            <li><i class="bi bi-lamp"></i> Oturma alanı</li>
+                                            <li class="perk-positive"><i class="bi bi-cup-hot"></i> Kahvaltı dahil</li>
+                                        </ul>
+                                        <span class="policy-text policy-free"><i class="bi bi-check2-circle"></i> Ücretsiz iptal</span>
+                                    </div>
+                                    <div class="room-price">
+                                        <span class="price-meta">3 gece için</span>
+                                        <span class="price">€684</span>
+                                        <span class="price-note">+ €52 vergi ve ücret</span>
+                                        <button type="button" class="btn btn-primary-sf w-100">Odayı Seç</button>
+                                    </div>
+                                </article>
+
+                            </div>
+                        </section>
+
+                        <!-- Reviews: puan kutusu gerçek (listeden + ③), çubuklar ve yorumlar statik -->
+                        <section class="detail-block" id="reviews">
+                            <h2 class="block-title">Misafir Değerlendirmeleri</h2>
+
+                            <div class="review-summary">
+                                <div class="review-score-box">
+                                    <span class="review-big">@(Model.HasReview ? Model.ScoreText : "–")</span>
+                                    <strong>@Model.ScoreWord</strong>
+                                    <span>@Model.ReviewCountText</span>
+                                </div>
+                                <div class="review-bars">
+                                    <div class="bar-row">
+                                        <span class="bar-label">Temizlik</span>
+                                        <div class="bar-track"><div class="bar-fill" style="width: 91%"></div></div>
+                                        <span class="bar-value">9,1</span>
+                                    </div>
+                                    <div class="bar-row">
+                                        <span class="bar-label">Konum</span>
+                                        <div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div>
+                                        <span class="bar-value">9,2</span>
+                                    </div>
+                                    <div class="bar-row">
+                                        <span class="bar-label">Konfor</span>
+                                        <div class="bar-track"><div class="bar-fill" style="width: 88%"></div></div>
+                                        <span class="bar-value">8,8</span>
+                                    </div>
+                                    <div class="bar-row">
+                                        <span class="bar-label">Personel</span>
+                                        <div class="bar-track"><div class="bar-fill" style="width: 89%"></div></div>
+                                        <span class="bar-value">8,9</span>
+                                    </div>
+                                    <div class="bar-row">
+                                        <span class="bar-label">Fiyat / Performans</span>
+                                        <div class="bar-track"><div class="bar-fill" style="width: 83%"></div></div>
+                                        <span class="bar-value">8,3</span>
+                                    </div>
+                                    <div class="bar-row">
+                                        <span class="bar-label">Wi-Fi</span>
+                                        <div class="bar-track"><div class="bar-fill" style="width: 86%"></div></div>
+                                        <span class="bar-value">8,6</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mt-1">
+                                <div class="col-md-6">
+                                    <figure class="review-card">
+                                        <blockquote>"Konumu çok iyiydi, metroya ve tren istasyonuna oldukça yakın."</blockquote>
+                                        <figcaption>
+                                            <span class="avatar">E</span>
+                                            <span><strong>Elif</strong><small>Türkiye, Ekim 2026</small></span>
+                                            <span class="mini-score">9,0</span>
+                                        </figcaption>
+                                    </figure>
+                                </div>
+                                <div class="col-md-6">
+                                    <figure class="review-card">
+                                        <blockquote>"Odalar temiz ve moderndi, personel ilgiliydi."</blockquote>
+                                        <figcaption>
+                                            <span class="avatar">M</span>
+                                            <span><strong>Mert</strong><small>Türkiye, Eylül 2026</small></span>
+                                            <span class="mini-score">8,5</span>
+                                        </figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+
+                    <!-- Booking Summary: aramadan + ③ composite_price_breakdown -->
+                    <aside class="col-lg-4">
+                        <div class="booking-card">
+                            <h2 class="booking-title">Konaklama Özeti</h2>
+                            <dl class="booking-list">
+                                <div><dt><i class="bi bi-box-arrow-in-right"></i> Giriş</dt><dd>@Model.CheckInText</dd></div>
+                                <div><dt><i class="bi bi-box-arrow-right"></i> Çıkış</dt><dd>@Model.CheckOutText</dd></div>
+                                <div><dt><i class="bi bi-moon"></i> Süre</dt><dd>@search.Nights Gece</dd></div>
+                                <div><dt><i class="bi bi-people"></i> Misafir</dt><dd>@Model.GuestsText</dd></div>
+                                <div><dt><i class="bi bi-door-closed"></i> Oda</dt><dd>@search.Rooms Oda</dd></div>
+                            </dl>
+
+                            @if (Model.PriceText.Length > 0)
+                            {
+                                <div class="booking-price">
+                                    <span class="price-meta">Başlangıç fiyatı</span>
+                                    <span class="price price-lg">@Model.PriceText</span>
+                                    <span class="price-meta">@search.Nights gece için</span>
+                                </div>
+                                <dl class="booking-total">
+                                    <div><dt>Konaklama</dt><dd>@Model.PriceText</dd></div>
+                                    <div><dt>Vergiler ve ücretler</dt><dd>@(Model.TaxText ?? "Dahil")</dd></div>
+                                    <div class="total-row"><dt>Toplam</dt><dd>@(Model.TotalText ?? Model.PriceText)</dd></div>
+                                </dl>
+                            }
+                            else
+                            {
+                                <div class="booking-price">
+                                    <span class="price-meta">Bu tarihler için fiyat bilgisi alınamadı.</span>
+                                </div>
+                            }
+
+                            <a href="#rooms" class="btn btn-book w-100">
+                                <i class="bi bi-door-open"></i> Oda Seç
+                            </a>
+
+                            @* Statik (tasarımdaki gibi) *@
+                            <ul class="trust-list">
+                                <li><i class="bi bi-check2"></i> Anında Onay</li>
+                                <li><i class="bi bi-check2"></i> Güvenli İşlem</li>
+                                <li><i class="bi bi-check2"></i> Ücretsiz İptal Seçenekleri</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- Hotel Photos Slider: tüm fotoğraflar -->
+                @if (Model.PhotoUrls.Count > 0)
+                {
+                    <section class="detail-block photos-block" id="hotelPhotos">
+                        <div class="photos-head">
+                            <div>
+                                <h2 class="block-title">@Model.Name Fotoğrafları</h2>
+                                <p class="block-text">Odaları, ortak alanları ve otelin sunduğu imkanları daha yakından inceleyin.</p>
+                            </div>
+                            <div class="slider-nav">
+                                <button type="button" class="slider-btn" data-dir="-1" aria-label="Önceki fotoğraflar"><i class="bi bi-chevron-left"></i></button>
+                                <button type="button" class="slider-btn" data-dir="1" aria-label="Sonraki fotoğraflar"><i class="bi bi-chevron-right"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="photo-track" id="photoTrack" tabindex="0" aria-label="Otel fotoğrafları kaydırılabilir alan">
+                            @foreach (var photoUrl in Model.PhotoUrls)
+                            {
+                                <figure class="photo-item">
+                                    <a href="@photoUrl" class="photo-frame" target="_blank" rel="noopener" aria-label="Fotoğrafı büyüt">
+                                        <img src="@photoUrl" alt="@Model.Name oda fotoğrafı" loading="lazy">
+                                        <span class="photo-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
+                                    </a>
+                                    <figcaption><span class="photo-cat">Oda</span> @Model.Name</figcaption>
+                                </figure>
+                            }
+                        </div>
+                    </section>
+                }
+
+            </div>
+        }
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/js/hotel-detail.js" asp-append-version="true"></script>
+}
