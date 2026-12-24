@@ -6,8 +6,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-// 1) appsettings.json + User Secrets → RapidApiOptions
-//    Key yoksa uygulama açılırken anlaşılır bir hata verir.
 builder.Services
     .AddOptions<RapidApiOptions>()
     .Bind(builder.Configuration.GetSection(RapidApiOptions.SectionName))
@@ -17,8 +15,6 @@ builder.Services
         "RapidApi:BaseUrl geçerli bir adres değil (appsettings.json).")
     .ValidateOnStart();
 
-// 2) + 3) IBookingService istenince BookingApiService ver;
-//         ona adresi ve RapidAPI başlıkları hazır bir HttpClient ile
 builder.Services.AddHttpClient<IBookingService, BookingApiService>((serviceProvider, client) =>
 {
     var options = serviceProvider.GetRequiredService<IOptions<RapidApiOptions>>().Value;
