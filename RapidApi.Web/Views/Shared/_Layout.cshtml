@@ -107,6 +107,16 @@
         </div>
     </footer>
 
+    
+    <!-- Yükleniyor göstergesi: site.js arama ve detay geçişlerinde açar -->
+    <div class="page-loader" id="pageLoader" role="status" aria-live="polite" hidden>
+        <div class="page-loader-card">
+            <span class="spinner-border" aria-hidden="true"></span>
+            <strong id="pageLoaderText">Yükleniyor…</strong>
+            <small>Bu işlem birkaç saniye sürebilir.</small>
+        </div>
+    </div>
+
     <!-- Bootstrap JS: navbar, accordion ve offcanvas için -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
