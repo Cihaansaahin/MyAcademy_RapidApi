@@ -1,19 +1,18 @@
 
-
 /* ---------- Tasarım değişkenleri ---------- */
 :root {
-    --sf-ink: #0F2A33; 
-    --sf-text: #46606A; 
-    --sf-muted: #6B8590;
-    --sf-primary: #0F766E; 
-    --sf-primary-dark: #115E59; 
-    --sf-primary-soft: #E3F4F1; 
-    --sf-primary-rgb: 15, 118, 110;
+    --sf-ink: #0F2A33; /* Başlıklar, koyu metin, footer */
+    --sf-text: #46606A; /* Gövde metni */
+    --sf-muted: #6B8590; /* Yardımcı metin */
+    --sf-primary: #0F766E; /* Ana aksiyon (lagün yeşili) */
+    --sf-primary-dark: #115E59; /* Hover */
+    --sf-primary-soft: #E3F4F1; /* İkon arka planları, açık vurgu */
+    --sf-primary-rgb: 15, 118, 110; /* Ana rengin RGB hali: rgba(var(--sf-primary-rgb), .35) */
     --sf-bg: #FFFFFF;
-    --sf-bg-soft: #F3F8F7;
+    --sf-bg-soft: #F3F8F7; /* Bölüm arka planı */
     --sf-line: #E1ECEA;
-    --sf-photo-bg: #D5EEEA; 
-    --sf-footer-accent: #7FD6CB; 
+    --sf-photo-bg: #D5EEEA; /* Fotoğraf yüklenene kadar görünen zemin */
+    --sf-footer-accent: #7FD6CB; /* Footer'daki logo vurgusu */
     --sf-success: #15803D;
     --sf-success-soft: #E7F6EC;
     --sf-star: #F2A93B;
@@ -234,7 +233,7 @@ a {
    Responsive (ortak parçalar)
    ========================================================= */
 
-
+/* Tablet ve mobil: açılır menü kart görünümünde */
 @media (max-width: 991.98px) {
     .navbar-collapse {
         background: #fff;
@@ -256,7 +255,7 @@ a {
     }
 }
 
-
+/* Footer kolonları alt alta geçince linkler sola yaslanır */
 @media (max-width: 767.98px) {
     .footer-links {
         justify-content: flex-start;
@@ -270,7 +269,7 @@ a {
     }
 }
 
-
+/* Hareket azaltma tercihine saygı */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -278,3 +277,65 @@ a {
         transition: none !important;
     }
 }
+
+/* =========================================================
+   Yükleniyor göstergesi (Aşama 6)
+   site.js arama, sayfa değiştirme, sıralama ve detay geçişlerinde açar.
+   ========================================================= */
+.page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(243, 248, 247, 0.78);
+    backdrop-filter: blur(3px);
+}
+
+    /* "hidden" özelliği varken görünmesin (display:flex onu ezmesin diye) */
+    .page-loader[hidden] {
+        display: none;
+    }
+
+.page-loader-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 260px;
+    padding: 2rem 2.25rem;
+    background: #fff;
+    border-radius: var(--sf-radius-lg);
+    box-shadow: var(--sf-shadow-lg);
+    text-align: center;
+}
+
+.page-loader .spinner-border {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--sf-primary);
+    margin-bottom: 0.4rem;
+}
+
+.page-loader-card strong {
+    color: var(--sf-ink);
+    font-size: 1.05rem;
+}
+
+.page-loader-card small {
+    color: var(--sf-muted);
+}
+
+/* Gönderilen butonun yükleniyor hali: tekrar tıklanamaz */
+.is-loading {
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+    .is-loading .spinner-border {
+        width: 1rem;
+        height: 1rem;
+        border-width: 0.15em;
+    }
