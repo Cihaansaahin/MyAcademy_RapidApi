@@ -24,7 +24,7 @@ public interface IBookingService
         CancellationToken cancellationToken = default);
 
    
-    Task<List<HotelDescriptionDtos>> GetHotelDescriptionsAsync(
+    Task<List<HotelDescriptionDto>> GetHotelDescriptionsAsync(
         long hotelId,
         CancellationToken cancellationToken = default);
 }

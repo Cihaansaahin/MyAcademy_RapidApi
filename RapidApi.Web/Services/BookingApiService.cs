@@ -57,13 +57,13 @@ public class BookingApiService(HttpClient httpClient, ILogger<BookingApiService>
     }
 
    
-    public async Task<List<HotelDescriptionDtos>> GetHotelDescriptionsAsync(
+    public async Task<List<HotelDescriptionDto>> GetHotelDescriptionsAsync(
         long hotelId,
         CancellationToken cancellationToken = default)
     {
         var url = $"stays/get-description?hotelId={hotelId}&languageCode={LanguageCode}";
 
-        var response = await GetAsync<ApiResponse<List<HotelDescriptionDtos>>>(url, cancellationToken);
+        var response = await GetAsync<ApiResponse<List<HotelDescriptionDto>>>(url, cancellationToken);
         return response.Data ?? [];
     }
 
@@ -130,9 +130,5 @@ public class BookingApiService(HttpClient httpClient, ILogger<BookingApiService>
             }
         }
     }
-
-    Task<List<HotelDescriptionDtos>> IBookingService.GetHotelDescriptionsAsync(long hotelId, CancellationToken cancellationToken)
-    {
-        throw new NotImplementedException();
-    }
+   
 }

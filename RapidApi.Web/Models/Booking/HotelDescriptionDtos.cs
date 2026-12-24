@@ -3,7 +3,7 @@
 namespace RapidApi.Web.Models.Booking;
 
 
-public class HotelDescriptionDtos
+public class HotelDescriptionDto
 {
     [JsonPropertyName("descriptiontype_id")]
     public int DescriptionTypeId { get; set; }
