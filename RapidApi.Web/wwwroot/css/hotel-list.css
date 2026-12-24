@@ -1,0 +1,655 @@
+
+body {
+    background: var(--sf-bg-soft);
+}
+
+/* ---------- Search Summary ---------- */
+.search-summary {
+    padding: 0.5rem 0 2.5rem;
+}
+
+.sf-breadcrumb {
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+}
+
+.sf-breadcrumb a {
+    color: var(--sf-muted);
+    font-weight: 600;
+}
+
+.sf-breadcrumb a:hover {
+    color: var(--sf-primary);
+}
+
+.sf-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    content: "\F285"; /* bi-chevron-right */
+    font-family: "bootstrap-icons";
+    font-size: 0.7rem;
+    color: var(--sf-muted);
+    padding-top: 0.3rem;
+}
+
+.sf-breadcrumb .active {
+    color: var(--sf-ink);
+    font-weight: 700;
+}
+
+.page-title {
+    font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+    letter-spacing: -0.035em;
+    margin-bottom: 0.35rem;
+}
+
+.page-text {
+    color: var(--sf-muted);
+    font-size: 1.05rem;
+    margin-bottom: 1.75rem;
+}
+
+.summary-panel {
+    background: #fff;
+    border-radius: var(--sf-radius-lg);
+    box-shadow: var(--sf-shadow);
+    padding: 0.5rem;
+}
+
+.summary-field {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 100%;
+    padding: 0.6rem 1rem;
+    border-radius: var(--sf-radius);
+    cursor: text;
+    position: relative;
+    transition: background-color 0.2s ease;
+}
+
+.summary-field:hover,
+.summary-field:focus-within {
+    background: var(--sf-bg-soft);
+}
+
+.summary-field > i {
+    color: var(--sf-primary);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.summary-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.summary-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--sf-muted);
+    line-height: 1.3;
+}
+
+.summary-input,
+.summary-value {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--sf-ink);
+    width: 100%;
+    outline: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.summary-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 16 16'%3E%3Cpath fill='%236B8590' d='M1.6 5.1a.8.8 0 0 1 1.1 0L8 10.3l5.3-5.2a.8.8 0 1 1 1.1 1.1l-5.8 5.8a.8.8 0 0 1-1.1 0L1.6 6.2a.8.8 0 0 1 0-1.1z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right center;
+    padding-right: 1.1rem;
+}
+
+.summary-btn-col {
+    padding: 0.15rem;
+}
+
+.btn-update {
+    height: 100%;
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 1.4rem;
+    background: var(--sf-primary);
+    color: #fff;
+    font-weight: 700;
+    border: 0;
+    border-radius: var(--sf-radius);
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.btn-update:hover,
+.btn-update:focus-visible {
+    background: var(--sf-primary-dark);
+    color: #fff;
+}
+
+/* ---------- Results Toolbar ---------- */
+.results-section {
+    padding-bottom: 5rem;
+}
+
+.results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.results-count h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.results-count h2 strong {
+    font-weight: 800;
+}
+
+.results-count span {
+    font-size: 0.875rem;
+    color: var(--sf-muted);
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.sort-box {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #fff;
+    border-radius: 999px;
+    box-shadow: var(--sf-shadow-sm);
+    padding-left: 1rem;
+}
+
+.sort-box label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sf-muted);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.sort-select {
+    border: 0;
+    background-color: transparent;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--sf-ink);
+    padding: 0.55rem 2.25rem 0.55rem 0.4rem;
+    border-radius: 999px;
+    min-width: 180px;
+}
+
+.sort-select:focus {
+    box-shadow: 0 0 0 3px rgba(var(--sf-primary-rgb), 0.2);
+}
+
+/* ---------- Hotel Results ---------- */
+.hotel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.hotel-card {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr) 210px;
+    background: #fff;
+    border-radius: var(--sf-radius-lg);
+    box-shadow: var(--sf-shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 0.25s ease;
+}
+
+.hotel-card:hover {
+    box-shadow: var(--sf-shadow);
+}
+
+/* Fotoğraf */
+.hotel-media {
+    position: relative;
+    min-height: 210px;
+    margin: 0.75rem 0 0.75rem 0.75rem;
+    border-radius: var(--sf-radius);
+    overflow: hidden;
+    /* Görsel yüklenmezse görünecek arka plan */
+    background: linear-gradient(160deg, var(--sf-photo-bg), var(--sf-bg-soft));
+}
+
+.hotel-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.hotel-card:hover .hotel-media img {
+    transform: scale(1.04);
+}
+
+/* Fotoğrafı olmayan otel için ikon */
+.hotel-media .media-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sf-primary);
+    font-size: 2rem;
+    opacity: 0.6;
+}
+
+.fav-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--sf-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: var(--sf-shadow-sm);
+    transition: color 0.2s ease;
+}
+
+.fav-btn:hover,
+.fav-btn.is-active {
+    color: #D6455D;
+}
+
+/* Orta alan */
+.hotel-info {
+    padding: 1.4rem 1.5rem;
+    min-width: 0;
+}
+
+.hotel-name {
+    font-size: 1.3rem;
+    margin: 0 0 0.25rem;
+    line-height: 1.25;
+}
+
+.hotel-name a:hover {
+    color: var(--sf-primary);
+}
+
+.hotel-stars {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+}
+
+.stars {
+    color: var(--sf-star);
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.stars-text {
+    font-size: 0.8rem;
+    color: var(--sf-muted);
+    font-weight: 600;
+}
+
+.hotel-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--sf-muted);
+    margin: 0 0 0.8rem;
+}
+
+.hotel-meta i {
+    color: var(--sf-primary);
+}
+
+.deal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0.25rem 0.6rem;
+    color: var(--sf-success);
+    background: var(--sf-success-soft);
+}
+
+/* Sağ alan */
+.hotel-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.4rem 1.5rem 1.4rem 0;
+    text-align: right;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.7rem;
+}
+
+.rating-text strong {
+    display: block;
+    color: var(--sf-ink);
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+.rating-text span {
+    font-size: 0.78rem;
+    color: var(--sf-muted);
+    white-space: nowrap;
+}
+
+.rating-score {
+    min-width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sf-primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.05rem;
+    border-radius: 14px 14px 14px 4px;
+}
+
+/* Tasarım dışı ek: puanı olmayan yeni ilan */
+.rating-score.is-new {
+    background: var(--sf-primary-soft);
+    color: var(--sf-primary);
+    font-size: 1.1rem;
+}
+
+.price-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.price-meta {
+    font-size: 0.8rem;
+    color: var(--sf-muted);
+}
+
+/* Tasarım dışı ek: indirim öncesi fiyat */
+.price-old {
+    font-size: 0.85rem;
+    color: var(--sf-muted);
+    text-decoration: line-through;
+}
+
+.price {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--sf-ink);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+
+.price-note {
+    font-size: 0.78rem;
+    color: var(--sf-muted);
+    margin-bottom: 0.8rem;
+}
+
+.btn-detail {
+    width: 100%;
+    background: var(--sf-primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: 0;
+    border-radius: var(--sf-radius-sm);
+    padding: 0.7rem 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.btn-detail:hover,
+.btn-detail:focus-visible {
+    background: var(--sf-primary-dark);
+    color: #fff;
+}
+
+/* ---------- Tasarım dışı ek: boş sonuç / hata kutusu (_EmptyState) ---------- */
+.empty-state {
+    background: #fff;
+    border-radius: var(--sf-radius-lg);
+    box-shadow: var(--sf-shadow-sm);
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--sf-primary-soft);
+    color: var(--sf-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.empty-state.is-error .empty-icon {
+    background: #FEF3F2;
+    color: #B42318;
+}
+
+.empty-state h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+}
+
+.empty-state p {
+    color: var(--sf-muted);
+    max-width: 44ch;
+    margin: 0 auto 1.25rem;
+}
+
+.empty-state .btn-update {
+    min-height: 46px;
+    text-decoration: none;
+}
+
+/* ---------- Pagination ---------- */
+.pagination-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+}
+
+.pagination-info {
+    font-size: 0.9rem;
+    color: var(--sf-muted);
+    font-weight: 600;
+}
+
+.sf-pagination {
+    gap: 0.35rem;
+    --bs-pagination-border-width: 0;
+    --bs-pagination-bg: #fff;
+    --bs-pagination-color: var(--sf-ink);
+    --bs-pagination-hover-bg: var(--sf-primary-soft);
+    --bs-pagination-hover-color: var(--sf-primary);
+    --bs-pagination-focus-box-shadow: 0 0 0 3px rgba(var(--sf-primary-rgb), 0.2);
+    --bs-pagination-active-bg: var(--sf-primary);
+    --bs-pagination-disabled-bg: transparent;
+    --bs-pagination-disabled-color: #A9BCC0;
+}
+
+.sf-pagination .page-link {
+    min-width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px !important;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: var(--sf-shadow-sm);
+}
+
+.sf-pagination .disabled .page-link {
+    box-shadow: none;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* Masaüstü: arama özeti alanları arasına ince ayraç */
+@media (min-width: 992px) {
+    .summary-panel .row > [class*="col-lg"]:not(.summary-btn-col):not(:nth-last-child(2)) .summary-field::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 22%;
+        height: 56%;
+        width: 1px;
+        background: var(--sf-line);
+    }
+
+    .summary-panel .summary-field:hover::after,
+    .summary-panel .summary-field:focus-within::after {
+        opacity: 0;
+    }
+}
+
+/* lg - xl arası: buton sadece ikon */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .btn-update-label {
+        display: none;
+    }
+
+    .btn-update {
+        padding: 0 1.1rem;
+    }
+
+    .hotel-card {
+        grid-template-columns: 240px minmax(0, 1fr) 190px;
+    }
+}
+
+/* Tablet ve mobil */
+@media (max-width: 991.98px) {
+    .summary-field {
+        background: var(--sf-bg-soft);
+    }
+
+    /* Otel kartı dikey hale gelir */
+    .hotel-card {
+        grid-template-columns: 1fr;
+    }
+
+    .hotel-media {
+        margin: 0.75rem 0.75rem 0;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+    }
+
+    .hotel-info {
+        padding: 1.25rem 1.25rem 0.5rem;
+    }
+
+    .hotel-side {
+        flex-direction: row;
+        align-items: flex-end;
+        text-align: left;
+        padding: 0.75rem 0 1.25rem;
+        border-top: 1px solid var(--sf-line);
+        margin: 0 1.25rem;
+    }
+
+    .rating {
+        flex-direction: row-reverse;
+        justify-content: flex-start;
+    }
+
+    .price-box {
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .results-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar-actions {
+        width: 100%;
+    }
+
+    .sort-box {
+        flex: 1;
+    }
+
+    .sort-select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .hotel-side {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .price-box {
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    .pagination-wrap {
+        flex-direction: column-reverse;
+    }
+}

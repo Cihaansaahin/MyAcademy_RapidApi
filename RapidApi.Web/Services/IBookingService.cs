@@ -10,14 +10,15 @@ public interface IBookingService
         string query,
         CancellationToken cancellationToken = default);
 
-    
-    Task<HotelSearchResponse> SearchHotelsAsync(
-        string locationId,
-        StayQuery stay,
-        int page = 1,
-        CancellationToken cancellationToken = default);
 
-  
+    Task<HotelSearchResponse> SearchHotelsAsync(
+    string locationId,
+    StayQuery stay,
+    string sortBy = "popularity",
+    int page = 1,
+    CancellationToken cancellationToken = default);
+
+
     Task<HotelDetailDto?> GetHotelDetailAsync(
         long hotelId,
         StayQuery stay,

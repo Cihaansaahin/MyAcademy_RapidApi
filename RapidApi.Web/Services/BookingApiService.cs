@@ -26,15 +26,18 @@ public class BookingApiService(HttpClient httpClient, ILogger<BookingApiService>
         return locations.FirstOrDefault(l => l.DestType == "city") ?? locations.FirstOrDefault();
     }
 
+
    
     public async Task<HotelSearchResponse> SearchHotelsAsync(
         string locationId,
         StayQuery stay,
+        string sortBy = "popularity",
         int page = 1,
         CancellationToken cancellationToken = default)
     {
         var url = $"stays/search?locationId={Uri.EscapeDataString(locationId)}"
                 + StayParameters(stay)
+                + $"&sortBy={Uri.EscapeDataString(sortBy)}"
                 + $"&page={page}&languageCode={LanguageCode}";
 
         var response = await GetAsync<HotelSearchResponse>(url, cancellationToken);
@@ -42,7 +45,7 @@ public class BookingApiService(HttpClient httpClient, ILogger<BookingApiService>
         return response;
     }
 
-   
+
     public async Task<HotelDetailDto?> GetHotelDetailAsync(
         long hotelId,
         StayQuery stay,

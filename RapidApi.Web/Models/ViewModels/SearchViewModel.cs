@@ -3,20 +3,33 @@ using RapidApi.Web.Models.Booking;
 
 namespace RapidApi.Web.Models.ViewModels;
 
-
+// Ana sayfadaki arama formu + liste sayfasındaki sıralama ve sayfa bilgisi.
+// GET ile gönderilir: /Hotel/HotelList?City=Milano&CheckIn=2027-01-15&SortBy=price&Page=2...
 public class SearchViewModel : IValidatableObject
 {
-    
+    // Formdaki para birimi seçenekleri
     public static readonly string[] Currencies = ["EUR", "USD", "TRY", "GBP"];
 
+    // API'nin sortBy değerleri → ekranda görünen adları
+    public static readonly IReadOnlyDictionary<string, string> SortOptions = new Dictionary<string, string>
+    {
+        ["popularity"] = "Önerilen",
+        ["price"] = "En Düşük Fiyat",
+        ["bayesian_review_score"] = "En Yüksek Puan",
+        ["class_descending"] = "Yıldıza Göre",
+        ["distance"] = "Merkeze Yakınlık"
+    };
+
     public const int MaxNights = 30;
+
+    // ---------- Arama formu ----------
 
     [Required(ErrorMessage = "Lütfen gitmek istediğiniz şehri yazın.")]
     [StringLength(80, ErrorMessage = "Şehir adı en fazla 80 karakter olabilir.")]
     [Display(Name = "Nereye gidiyorsunuz?")]
     public string City { get; set; } = string.Empty;
 
-   
+    // Varsayılan: 30 gün sonrası için 3 gece
     [Display(Name = "Giriş")]
     public DateOnly CheckIn { get; set; } = DateOnly.FromDateTime(DateTime.Today).AddDays(30);
 
@@ -31,7 +44,7 @@ public class SearchViewModel : IValidatableObject
     [Display(Name = "Çocuk")]
     public int Children { get; set; }
 
-   
+    // Her çocuk için bir yaş (0-17). Çocuk sayısı kadar eleman olmalı.
     public List<int> ChildrenAges { get; set; } = [];
 
     [Range(1, 5, ErrorMessage = "Oda sayısı 1 ile 5 arasında olmalı.")]
@@ -41,15 +54,38 @@ public class SearchViewModel : IValidatableObject
     [Display(Name = "Para Birimi")]
     public string Currency { get; set; } = "EUR";
 
-   
+    // ---------- Liste sayfası: sıralama ve sayfa ----------
+
+    public string SortBy { get; set; } = "popularity";
+
     public int Page { get; set; } = 1;
+
+    // ① auto-complete'ten gelen id. Sayfa veya sıralama değişince
+    // şehri tekrar aramamak için linklerde taşınır.
+    public string? LocationId { get; set; }
+
+    // ---------- Yardımcılar ----------
 
     public int Nights => CheckOut.DayNumber - CheckIn.DayNumber;
 
-    
+    // Servise gidecek paket (Models/Booking/StayQuery)
     public StayQuery ToStayQuery() => new(CheckIn, CheckOut, Adults, ChildrenAges, Rooms, Currency);
 
-    
+    // Sıralama veya sayfa adresle oynanarak bozuk gelirse hata göstermek yerine düzelt
+    public void NormalizeListOptions()
+    {
+        if (!SortOptions.ContainsKey(SortBy))
+        {
+            SortBy = "popularity";
+        }
+
+        if (Page < 1)
+        {
+            Page = 1;
+        }
+    }
+
+    // Birden fazla alana bakan kurallar (arama formunun kendisi için)
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         var today = DateOnly.FromDateTime(DateTime.Today);
@@ -76,11 +112,6 @@ public class SearchViewModel : IValidatableObject
         if (!Currencies.Contains(Currency))
         {
             yield return new ValidationResult("Geçersiz para birimi.", [nameof(Currency)]);
-        }
-
-        if (Page < 1)
-        {
-            yield return new ValidationResult("Geçersiz sayfa numarası.", [nameof(Page)]);
         }
     }
 }

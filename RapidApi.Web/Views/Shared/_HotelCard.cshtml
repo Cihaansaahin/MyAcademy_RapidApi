@@ -1,0 +1,64 @@
+@model HotelCardViewModel
+
+@* Tek bir otel kartı. HotelList.cshtml her otel için çağırır.
+   ViewData["CityName"] ve ViewData["PriceMeta"] liste sayfasından gelir. *@
+<article class="hotel-card" data-hotel-id="@Model.Id">
+    <div class="hotel-media">
+        @if (Model.PhotoUrl is not null)
+        {
+            <img src="@Model.PhotoUrl" alt="@Model.Name" loading="lazy">
+        }
+        else
+        {
+            <span class="media-placeholder" aria-hidden="true"><i class="bi bi-building"></i></span>
+        }
+        <button type="button" class="fav-btn" aria-label="Favorilere ekle"><i class="bi bi-heart"></i></button>
+    </div>
+
+    <div class="hotel-info">
+        <h3 class="hotel-name"><a href="@Model.DetailUrl">@Model.Name</a></h3>
+
+        @if (Model.Stars > 0)
+        {
+            <div class="hotel-stars">
+                <span class="stars" aria-label="@Model.Stars yıldız">@(new string('★', Model.Stars))</span>
+                <span class="stars-text">@Model.Stars Yıldızlı</span>
+            </div>
+        }
+
+        <p class="hotel-meta"><i class="bi bi-geo-alt"></i> @ViewData["CityName"]</p>
+
+        @if (Model.Badge is not null)
+        {
+            <span class="deal-badge"><i class="bi bi-check2-circle"></i> @Model.Badge</span>
+        }
+    </div>
+
+    <div class="hotel-side">
+        <div class="rating">
+            <div class="rating-text">
+                <strong>@Model.ScoreWord</strong>
+                <span>@Model.ReviewCountText</span>
+            </div>
+            @if (Model.HasReview)
+            {
+                <span class="rating-score">@Model.ScoreText</span>
+            }
+            else
+            {
+                <span class="rating-score is-new" aria-hidden="true"><i class="bi bi-stars"></i></span>
+            }
+        </div>
+
+        <div class="price-box">
+            <span class="price-meta">@ViewData["PriceMeta"]</span>
+            @if (Model.OldPriceText is not null)
+            {
+                <span class="price-old">@Model.OldPriceText</span>
+            }
+            <span class="price">@Model.PriceText</span>
+            <span class="price-note">@Model.TaxNote</span>
+            <a href="@Model.DetailUrl" class="btn btn-detail">Detayları Gör</a>
+        </div>
+    </div>
+</article>
