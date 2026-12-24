@@ -1,11 +1,11 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Net;
 using System.Text.RegularExpressions;
 using RapidApi.Web.Models.Booking;
 
 namespace RapidApi.Web.Models.ViewModels;
 
-
+// Detay sayfasının modeli: ③ stays/detail + ④ stays/get-description + listeden gelen puan/yıldız
 public partial class HotelDetailViewModel
 {
     private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
@@ -15,7 +15,7 @@ public partial class HotelDetailViewModel
 
     public SearchViewModel Search { get; init; } = new();
 
-    
+    // Breadcrumb'daki şehir linki: aynı aramayla listeye geri döner
     public string ListUrl { get; init; } = string.Empty;
 
     // ---------- Başlık ----------
@@ -24,7 +24,7 @@ public partial class HotelDetailViewModel
     public string AccommodationType { get; init; } = string.Empty;  // "Otel", "Daire"...
     public string AddressText { get; init; } = string.Empty;        // "Via Tortona 35, 20144, Milano, İtalya"
 
-    
+    // Detay endpoint'inde genel puan ve yıldız yok → listeden adresle taşınır
     public int Stars { get; init; }
     public bool HasReview { get; init; }
     public string ScoreText { get; init; } = string.Empty;
@@ -84,10 +84,13 @@ public partial class HotelDetailViewModel
             Id = dto.HotelId,
             Name = dto.HotelName,
             AccommodationType = dto.AccommodationType,
-            AddressText = string.Join(", ",
-                new[] { dto.AddressLine ?? dto.Address, dto.Zip, dto.City, dto.Country }
-                    .Select(part => part?.Trim())
-                    .Where(part => !string.IsNullOrEmpty(part))),
+            // hotel_address_line zaten "sokak, posta kodu şehir, ülke" içeriyor; yoksa parçalardan kurulur
+            AddressText = !string.IsNullOrWhiteSpace(dto.AddressLine)
+                ? dto.AddressLine.Trim()
+                : string.Join(", ",
+                    new[] { dto.Address, dto.Zip, dto.City, dto.Country }
+                        .Select(part => part?.Trim())
+                        .Where(part => !string.IsNullOrEmpty(part))),
 
             Stars = stars,
             HasReview = hasReview,
@@ -135,17 +138,22 @@ public partial class HotelDetailViewModel
             : null;
 
     // API metni: "\n" ile ayrılmış satırlar + <b>, <br> gibi etiketler → düz paragraf listesi
+    // <br>, <p>, <li> satır sonu olur; <b>, <strong> gibi satır içi etiketler sadece silinir
     private static List<string> ToParagraphs(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return [];
 
-        var plain = WebUtility.HtmlDecode(HtmlTagRegex().Replace(text, "\n"));
+        var withBreaks = LineBreakTagRegex().Replace(text, "\n");
+        var plain = WebUtility.HtmlDecode(HtmlTagRegex().Replace(withBreaks, string.Empty));
 
         return plain.Split('\n')
             .Select(line => line.Trim())
             .Where(line => line.Length > 0)
             .ToList();
     }
+
+    [GeneratedRegex(@"<br\s*/?>|</?(p|li|div|ul|ol)\b[^>]*>", RegexOptions.IgnoreCase)]
+    private static partial Regex LineBreakTagRegex();
 
     [GeneratedRegex("<[^>]+>")]
     private static partial Regex HtmlTagRegex();
