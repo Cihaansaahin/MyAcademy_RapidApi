@@ -746,7 +746,14 @@
 }
 
 @media (max-width: 575.98px) {
-    .search-field,
+    .search-field {
+        padding: 0.65rem 0.85rem;
+    }
+
+    .search-field .field-icon {
+        display: none;
+    }
+
     .search-field-currency {
         flex-basis: 100%;
     }

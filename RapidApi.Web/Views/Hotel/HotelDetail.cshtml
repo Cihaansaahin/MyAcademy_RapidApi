@@ -82,31 +82,31 @@
             <div class="container">
                 <div class="detail-layout">
 
-                    <div class="detail-main">
-
-                        <section class="hotel-heading">
-                            @if (Model.Stars > 0)
-                            {
-                                <p class="hotel-stars"><span class="stars" aria-label="@Model.Stars yıldız">@(new string('★', Model.Stars))</span> @Model.Stars yıldızlı otel</p>
-                            }
-                            <div class="heading-row">
-                                <h1 class="hotel-title">@Model.Name</h1>
-                                <div class="heading-actions">
-                                    <button type="button" class="icon-btn fav-btn" aria-label="Favorilere ekle"><i class="bi bi-heart"></i></button>
-                                    <button type="button" class="icon-btn" aria-label="Paylaş"><i class="bi bi-share"></i></button>
-                                </div>
+                    <section class="hotel-heading">
+                        @if (Model.Stars > 0)
+                        {
+                            <p class="hotel-stars"><span class="stars" aria-label="@Model.Stars yıldız">@(new string('★', Model.Stars))</span> @Model.Stars yıldızlı otel</p>
+                        }
+                        <div class="heading-row">
+                            <h1 class="hotel-title">@Model.Name</h1>
+                            <div class="heading-actions">
+                                <button type="button" class="icon-btn fav-btn" aria-label="Favorilere ekle"><i class="bi bi-heart"></i></button>
+                                <button type="button" class="icon-btn" aria-label="Paylaş"><i class="bi bi-share"></i></button>
                             </div>
-                            <p class="hotel-address">
-                                <i class="bi bi-geo-alt"></i>
-                                <span>@Model.AddressText</span>
-                                @if (Model.DistanceText.Length > 0)
-                                {
-                                    <span class="address-sep">·</span>
-                                    <span>@Model.DistanceText</span>
-                                }
-                                <a href="#location" class="map-link">Haritada göster</a>
-                            </p>
-                        </section>
+                        </div>
+                        <p class="hotel-address">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>@Model.AddressText</span>
+                            @if (Model.DistanceText.Length > 0)
+                            {
+                                <span class="address-sep">·</span>
+                                <span>@Model.DistanceText</span>
+                            }
+                            <a href="#location" class="map-link">Haritada göster</a>
+                        </p>
+                    </section>
+
+                    <div class="detail-main">
 
                         <section class="detail-block" id="about">
                             <h2 class="block-title">Otel <em>hakkında</em></h2>

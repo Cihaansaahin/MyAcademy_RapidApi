@@ -570,9 +570,12 @@
 }
 
 @media (max-width: 575.98px) {
-    .summary-field,
-    .summary-field-currency {
-        flex-basis: 100%;
+    .summary-field {
+        padding: 0.6rem 0.8rem;
+    }
+
+    .summary-field > i {
+        display: none;
     }
 
     .pagination-wrap {
