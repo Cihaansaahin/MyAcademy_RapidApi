@@ -137,7 +137,7 @@
                     }
                 </div>
 
-                @if (Model.TotalPages > 1)
+                if (Model.TotalPages > 1)
                 {
                     <nav class="pagination-wrap" aria-label="Sonuç sayfaları">
                         <span class="pagination-info">Sayfa @search.Page / @Model.TotalPages</span>
