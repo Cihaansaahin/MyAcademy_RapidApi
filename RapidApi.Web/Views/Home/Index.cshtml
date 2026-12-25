@@ -1,4 +1,4 @@
-﻿@model SearchViewModel
+@model SearchViewModel
 @{
     ViewData["Title"] = "Sıradaki konaklamanı keşfet";
     var today = DateTime.Today.ToString("yyyy-MM-dd");
@@ -10,12 +10,15 @@
 
 <main>
 
-    <!-- Hero -->
     <section class="hero">
-        <div class="container">
-            <div class="row align-items-center g-4">
+        <span class="hero-orb" aria-hidden="true"></span>
+        <span class="hero-ring" aria-hidden="true"></span>
+
+        <div class="container position-relative">
+            <div class="row align-items-center g-4 g-xl-5">
                 <div class="col-lg-6">
-                    <h1 class="hero-title">Sıradaki konaklamanı keşfet.</h1>
+                    <span class="hero-badge"><span class="hero-badge-dot"></span>Booking.com verisiyle canlı fiyatlar</span>
+                    <h1 class="hero-title">Sıradaki konaklamanı <em>keşfet.</em></h1>
                     <p class="hero-text">
                         Dünyanın dört bir yanındaki otelleri karşılaştır, sana en uygun konaklamayı kolayca bul.
                     </p>
@@ -27,192 +30,98 @@
                 </div>
 
                 <div class="col-lg-6 d-none d-lg-block">
-                    <!-- Hero illüstrasyonu (inline SVG, Lagün renkleri) -->
-                    <div class="hero-illustration" aria-hidden="true">
-                        <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Arka plan daire -->
-                            <circle cx="300" cy="190" r="160" fill="#E3F4F1" />
-                            <!-- Güneş -->
-                            <circle cx="415" cy="80" r="26" fill="#FFD9A8" />
-                            <!-- Bulutlar -->
-                            <g fill="#FFFFFF">
-                                <rect x="120" y="70" width="90" height="26" rx="13" />
-                                <rect x="140" y="56" width="46" height="30" rx="15" />
-                                <rect x="380" y="140" width="80" height="22" rx="11" />
-                            </g>
-                            <!-- Uçak rotası -->
-                            <path d="M60 170 C 130 110, 200 120, 250 80" fill="none" stroke="#9FD9D0" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round" />
-                            <!-- Uçak -->
-                            <g transform="translate(250 72) rotate(-28)">
-                                <path d="M0 8 L34 4 L44 0 L48 4 L44 8 L34 8 L0 12 Z" fill="#0F766E" />
-                                <path d="M18 7 L10 -8 L16 -8 L28 6 Z" fill="#2A9D8F" />
-                                <path d="M18 9 L10 22 L16 22 L28 10 Z" fill="#2A9D8F" />
-                            </g>
-                            <!-- Otel binası -->
-                            <rect x="230" y="120" width="140" height="210" rx="10" fill="#FFFFFF" />
-                            <rect x="230" y="120" width="140" height="26" rx="10" fill="#0F766E" />
-                            <rect x="230" y="136" width="140" height="10" fill="#0F766E" />
-                            <text x="300" y="138" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" letter-spacing="3">HOTEL</text>
-                            <!-- Pencereler -->
-                            <g fill="#CDEBE6">
-                                <rect x="248" y="162" width="22" height="26" rx="4" />
-                                <rect x="289" y="162" width="22" height="26" rx="4" />
-                                <rect x="330" y="162" width="22" height="26" rx="4" />
-                                <rect x="248" y="202" width="22" height="26" rx="4" />
-                                <rect x="289" y="202" width="22" height="26" rx="4" fill="#FFD9A8" />
-                                <rect x="330" y="202" width="22" height="26" rx="4" />
-                                <rect x="248" y="242" width="22" height="26" rx="4" fill="#FFD9A8" />
-                                <rect x="289" y="242" width="22" height="26" rx="4" />
-                                <rect x="330" y="242" width="22" height="26" rx="4" />
-                            </g>
-                            <!-- Kapı -->
-                            <rect x="282" y="284" width="36" height="46" rx="6" fill="#0F766E" />
-                            <!-- Yan bina -->
-                            <rect x="380" y="200" width="70" height="130" rx="8" fill="#F3F8F7" />
-                            <g fill="#CDEBE6">
-                                <rect x="394" y="216" width="16" height="18" rx="3" />
-                                <rect x="420" y="216" width="16" height="18" rx="3" />
-                                <rect x="394" y="246" width="16" height="18" rx="3" />
-                                <rect x="420" y="246" width="16" height="18" rx="3" />
-                            </g>
-                            <!-- Palmiye -->
-                            <rect x="184" y="230" width="8" height="100" rx="4" fill="#C9A77C" />
-                            <g fill="#6FB39A">
-                                <ellipse cx="170" cy="228" rx="28" ry="9" transform="rotate(-20 170 228)" />
-                                <ellipse cx="208" cy="228" rx="28" ry="9" transform="rotate(20 208 228)" />
-                                <ellipse cx="188" cy="220" rx="9" ry="24" />
-                            </g>
-                            <!-- Bavul -->
-                            <g transform="translate(96 250)">
-                                <rect x="16" y="-14" width="26" height="18" rx="6" fill="none" stroke="#0F2A33" stroke-width="5" />
-                                <rect x="0" y="0" width="58" height="76" rx="10" fill="#0F2A33" />
-                                <rect x="12" y="10" width="6" height="56" rx="3" fill="#0F766E" />
-                                <rect x="40" y="10" width="6" height="56" rx="3" fill="#0F766E" />
-                                <circle cx="12" cy="80" r="4" fill="#0F2A33" />
-                                <circle cx="46" cy="80" r="4" fill="#0F2A33" />
-                            </g>
-                            <!-- Zemin -->
-                            <rect x="60" y="330" width="420" height="4" rx="2" fill="#CDEBE6" />
-                        </svg>
+                    <div class="hero-stack" aria-hidden="true">
+                        <div class="stack-scene">
+                            <img class="stack-card stack-back-left" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=700&q=80&auto=format&fit=crop" alt="">
+                            <img class="stack-card stack-back-right" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=80&auto=format&fit=crop" alt="">
+                            <img class="stack-card stack-front" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900&q=80&auto=format&fit=crop" alt="">
 
-                        <!-- Küçük değerlendirme kartı (çizimin parçası, dekoratif) -->
-                        <div class="floating-card">
-                            <span class="floating-score">9,2</span>
-                            <div>
-                                <strong>Mükemmel</strong>
-                                <small>1.284 misafir yorumu</small>
+                            <div class="stack-chip stack-rating glass">
+                                <span class="stack-score">9,2</span>
+                                <span><strong>Mükemmel</strong><small>1.284 misafir yorumu</small></span>
+                            </div>
+                            <div class="stack-chip stack-note">
+                                <i class="bi bi-lightning-charge-fill"></i>
+                                <span>Anında<br>karşılaştır</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Search Area: GET ile /Hotel/HotelList'e gider (Aşama 4) -->
             <form class="search-panel" asp-controller="Hotel" asp-action="HotelList" method="get" role="search">
                 <div class="search-main">
-                    <div class="row g-0 align-items-stretch">
+                    <label class="search-field search-field-city" for="City">
+                        <i class="bi bi-geo-alt field-icon"></i>
+                        <span class="field-body">
+                            <span class="field-label">Nereye</span>
+                            <input asp-for="City" class="field-input" placeholder="Şehir, bölge veya otel adı" autocomplete="off">
+                            <span asp-validation-for="City" class="field-error"></span>
+                        </span>
+                    </label>
 
-                        <!-- Lokasyon -->
-                        <div class="col-12 col-lg-4">
-                            <label class="search-field" for="City">
-                                <i class="bi bi-geo-alt field-icon"></i>
-                                <span class="field-body">
-                                    <span class="field-label">Nereye gidiyorsunuz?</span>
-                                    <input asp-for="City" class="field-input" placeholder="Şehir, bölge veya otel adı" autocomplete="off">
-                                    <span asp-validation-for="City" class="field-error"></span>
-                                </span>
-                            </label>
-                        </div>
+                    <label class="search-field" for="CheckIn">
+                        <i class="bi bi-calendar3 field-icon"></i>
+                        <span class="field-body">
+                            <span class="field-label">Giriş</span>
+                            <input asp-for="CheckIn" type="date" asp-format="{0:yyyy-MM-dd}" min="@today" class="field-input">
+                            <span asp-validation-for="CheckIn" class="field-error"></span>
+                        </span>
+                    </label>
 
-                        <!-- Giriş -->
-                        <div class="col-6 col-lg-2">
-                            <label class="search-field" for="CheckIn">
-                                <i class="bi bi-calendar3 field-icon"></i>
-                                <span class="field-body">
-                                    <span class="field-label">Giriş</span>
-                                    <input asp-for="CheckIn" type="date" asp-format="{0:yyyy-MM-dd}" min="@today" class="field-input">
-                                    <span asp-validation-for="CheckIn" class="field-error"></span>
-                                </span>
-                            </label>
-                        </div>
+                    <label class="search-field" for="CheckOut">
+                        <i class="bi bi-calendar3 field-icon"></i>
+                        <span class="field-body">
+                            <span class="field-label">Çıkış</span>
+                            <input asp-for="CheckOut" type="date" asp-format="{0:yyyy-MM-dd}" min="@today" class="field-input">
+                            <span asp-validation-for="CheckOut" class="field-error"></span>
+                        </span>
+                    </label>
 
-                        <!-- Çıkış -->
-                        <div class="col-6 col-lg-2">
-                            <label class="search-field" for="CheckOut">
-                                <i class="bi bi-calendar3 field-icon"></i>
-                                <span class="field-body">
-                                    <span class="field-label">Çıkış</span>
-                                    <input asp-for="CheckOut" type="date" asp-format="{0:yyyy-MM-dd}" min="@today" class="field-input">
-                                    <span asp-validation-for="CheckOut" class="field-error"></span>
-                                </span>
-                            </label>
-                        </div>
+                    <label class="search-field search-field-currency" for="Currency">
+                        <i class="bi bi-cash-coin field-icon"></i>
+                        <span class="field-body">
+                            <span class="field-label">Para birimi</span>
+                            <select asp-for="Currency" asp-items="@(new SelectList(SearchViewModel.Currencies))" class="field-input field-select"></select>
+                        </span>
+                    </label>
 
-                        <!-- Para Birimi -->
-                        <div class="col-12 col-lg-2">
-                            <label class="search-field" for="Currency">
-                                <i class="bi bi-cash-coin field-icon"></i>
-                                <span class="field-body">
-                                    <span class="field-label">Para Birimi</span>
-                                    <select asp-for="Currency" asp-items="@(new SelectList(SearchViewModel.Currencies))" class="field-input field-select"></select>
-                                </span>
-                            </label>
-                        </div>
-
-                        <!-- Arama butonu -->
-                        <div class="col-12 col-lg-2 search-btn-col">
-                            <button type="submit" class="btn btn-search w-100">
-                                <i class="bi bi-search"></i>
-                                <span>Otelleri Ara</span>
-                            </button>
-                        </div>
-                    </div>
+                    <button type="submit" class="btn-3d btn-search">
+                        <i class="bi bi-search"></i>
+                        <span>Otelleri ara</span>
+                    </button>
                 </div>
 
-                <!-- Misafir ve oda bilgileri -->
                 <div class="search-guests">
-                    <div class="row g-3 align-items-center">
-
-                        <!-- Yetişkin -->
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="counter-field">
-                                <span class="counter-label"><i class="bi bi-person"></i> Yetişkin</span>
-                                <div class="counter" data-min="1" data-max="10">
-                                    <button type="button" class="counter-btn" data-action="minus" aria-label="Yetişkin azalt"><i class="bi bi-dash"></i></button>
-                                    <input asp-for="Adults" type="text" inputmode="numeric" class="counter-value" readonly aria-label="Yetişkin sayısı">
-                                    <button type="button" class="counter-btn" data-action="plus" aria-label="Yetişkin artır"><i class="bi bi-plus"></i></button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Çocuk -->
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="counter-field">
-                                <span class="counter-label"><i class="bi bi-emoji-smile"></i> Çocuk</span>
-                                <div class="counter" id="childCounter" data-min="0" data-max="6">
-                                    <button type="button" class="counter-btn" data-action="minus" aria-label="Çocuk azalt"><i class="bi bi-dash"></i></button>
-                                    <input asp-for="Children" type="text" inputmode="numeric" class="counter-value" readonly aria-label="Çocuk sayısı">
-                                    <button type="button" class="counter-btn" data-action="plus" aria-label="Çocuk artır"><i class="bi bi-plus"></i></button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Oda -->
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="counter-field">
-                                <span class="counter-label"><i class="bi bi-door-closed"></i> Oda</span>
-                                <div class="counter" data-min="1" data-max="5">
-                                    <button type="button" class="counter-btn" data-action="minus" aria-label="Oda azalt"><i class="bi bi-dash"></i></button>
-                                    <input asp-for="Rooms" type="text" inputmode="numeric" class="counter-value" readonly aria-label="Oda sayısı">
-                                    <button type="button" class="counter-btn" data-action="plus" aria-label="Oda artır"><i class="bi bi-plus"></i></button>
-                                </div>
-                            </div>
+                    <div class="counter-field">
+                        <span class="counter-label"><i class="bi bi-person"></i> Yetişkin</span>
+                        <div class="counter" data-min="1" data-max="10">
+                            <button type="button" class="counter-btn" data-action="minus" aria-label="Yetişkin azalt"><i class="bi bi-dash"></i></button>
+                            <input asp-for="Adults" type="text" inputmode="numeric" class="counter-value" readonly aria-label="Yetişkin sayısı">
+                            <button type="button" class="counter-btn" data-action="plus" aria-label="Yetişkin artır"><i class="bi bi-plus"></i></button>
                         </div>
                     </div>
 
-                    <!-- Çocuk yaşları: çocuk sayısı kadar kutu (home.js ekler/çıkarır) -->
+                    <div class="counter-field">
+                        <span class="counter-label"><i class="bi bi-emoji-smile"></i> Çocuk</span>
+                        <div class="counter" id="childCounter" data-min="0" data-max="6">
+                            <button type="button" class="counter-btn" data-action="minus" aria-label="Çocuk azalt"><i class="bi bi-dash"></i></button>
+                            <input asp-for="Children" type="text" inputmode="numeric" class="counter-value" readonly aria-label="Çocuk sayısı">
+                            <button type="button" class="counter-btn" data-action="plus" aria-label="Çocuk artır"><i class="bi bi-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="counter-field">
+                        <span class="counter-label"><i class="bi bi-door-closed"></i> Oda</span>
+                        <div class="counter" data-min="1" data-max="5">
+                            <button type="button" class="counter-btn" data-action="minus" aria-label="Oda azalt"><i class="bi bi-dash"></i></button>
+                            <input asp-for="Rooms" type="text" inputmode="numeric" class="counter-value" readonly aria-label="Oda sayısı">
+                            <button type="button" class="counter-btn" data-action="plus" aria-label="Oda artır"><i class="bi bi-plus"></i></button>
+                        </div>
+                    </div>
+
                     <div class="child-ages @(Model.Children == 0 ? "d-none" : null)" id="childAgesWrapper">
-                        <span class="counter-label"><i class="bi bi-balloon"></i> Çocuk Yaşları</span>
+                        <span class="counter-label"><i class="bi bi-balloon"></i> Çocuk yaşları</span>
                         <div class="d-flex flex-wrap gap-2" id="childAges">
                             @for (var i = 0; i < Model.Children; i++)
                             {
@@ -229,98 +138,72 @@
                     </div>
                 </div>
 
-                <!-- Controller'ın eklediği genel hatalar (ör. "Şehir bulunamadı") -->
                 <div asp-validation-summary="ModelOnly" class="search-errors"></div>
             </form>
+
+            <div class="quick-cities">
+                <span class="quick-label">Popüler:</span>
+                <a asp-controller="Hotel" asp-action="HotelList" asp-route-city="Milano" class="city-chip"><span class="city-initial">M</span>Milano</a>
+                <a asp-controller="Hotel" asp-action="HotelList" asp-route-city="Roma" class="city-chip"><span class="city-initial city-initial-amber">R</span>Roma</a>
+                <a asp-controller="Hotel" asp-action="HotelList" asp-route-city="Paris" class="city-chip"><span class="city-initial city-initial-ink">P</span>Paris</a>
+                <a asp-controller="Hotel" asp-action="HotelList" asp-route-city="Barcelona" class="city-chip"><span class="city-initial city-initial-mint">B</span>Barcelona</a>
+            </div>
         </div>
     </section>
 
-    <!-- Popular Destinations: kartlar doğrudan o şehirde arama yapar -->
     <section class="section" id="destinations">
         <div class="container">
             <div class="section-head">
-                <div>
-                    <h2 class="section-title">Popüler Destinasyonları Keşfet</h2>
-                    <p class="section-text">Seyahat severlerin en çok tercih ettiği şehirlerden ilham al.</p>
-                </div>
+                <h2 class="section-title">Popüler <em>destinasyonlar</em></h2>
+                <p class="section-text">Seyahat severlerin en çok tercih ettiği şehirlerden ilham al.</p>
             </div>
 
             <div class="row g-4">
                 <div class="col-12 col-sm-6 col-lg-3">
                     <a asp-controller="Hotel" asp-action="HotelList" asp-route-city="Milano" class="destination-card">
-                        <div class="destination-img">
-                            <img src="https://images.unsplash.com/photo-1513581166391-887a96ddeafd?w=800&q=80&auto=format&fit=crop"
-                                 alt="Milano Duomo Katedrali" loading="lazy">
-                        </div>
-                        <div class="destination-body">
-                            <div>
-                                <h3>Milano</h3>
-                                <span class="destination-country"><i class="bi bi-geo-alt"></i> İtalya</span>
-                            </div>
-                            <span class="destination-count">Otelleri gör</span>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1513581166391-887a96ddeafd?w=800&q=80&auto=format&fit=crop" alt="Milano Duomo Katedrali" loading="lazy">
+                        <span class="destination-body glass">
+                            <span><strong>Milano</strong><small>İtalya</small></span>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
                     </a>
                 </div>
-
                 <div class="col-12 col-sm-6 col-lg-3">
                     <a asp-controller="Hotel" asp-action="HotelList" asp-route-city="Roma" class="destination-card">
-                        <div class="destination-img">
-                            <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80&auto=format&fit=crop"
-                                 alt="Roma Kolezyum" loading="lazy">
-                        </div>
-                        <div class="destination-body">
-                            <div>
-                                <h3>Roma</h3>
-                                <span class="destination-country"><i class="bi bi-geo-alt"></i> İtalya</span>
-                            </div>
-                            <span class="destination-count">Otelleri gör</span>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80&auto=format&fit=crop" alt="Roma Kolezyum" loading="lazy">
+                        <span class="destination-body glass">
+                            <span><strong>Roma</strong><small>İtalya</small></span>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
                     </a>
                 </div>
-
                 <div class="col-12 col-sm-6 col-lg-3">
                     <a asp-controller="Hotel" asp-action="HotelList" asp-route-city="Paris" class="destination-card">
-                        <div class="destination-img">
-                            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80&auto=format&fit=crop"
-                                 alt="Paris Eyfel Kulesi" loading="lazy">
-                        </div>
-                        <div class="destination-body">
-                            <div>
-                                <h3>Paris</h3>
-                                <span class="destination-country"><i class="bi bi-geo-alt"></i> Fransa</span>
-                            </div>
-                            <span class="destination-count">Otelleri gör</span>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80&auto=format&fit=crop" alt="Paris Eyfel Kulesi" loading="lazy">
+                        <span class="destination-body glass">
+                            <span><strong>Paris</strong><small>Fransa</small></span>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
                     </a>
                 </div>
-
                 <div class="col-12 col-sm-6 col-lg-3">
                     <a asp-controller="Hotel" asp-action="HotelList" asp-route-city="Barcelona" class="destination-card">
-                        <div class="destination-img">
-                            <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800&q=80&auto=format&fit=crop"
-                                 alt="Barcelona Sagrada Familia" loading="lazy">
-                        </div>
-                        <div class="destination-body">
-                            <div>
-                                <h3>Barcelona</h3>
-                                <span class="destination-country"><i class="bi bi-geo-alt"></i> İspanya</span>
-                            </div>
-                            <span class="destination-count">Otelleri gör</span>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800&q=80&auto=format&fit=crop" alt="Barcelona Sagrada Familia" loading="lazy">
+                        <span class="destination-body glass">
+                            <span><strong>Barcelona</strong><small>İspanya</small></span>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
- 
-    <section class="section section-muted">
+    <section class="section">
         <div class="container">
             <div class="section-head">
-                <div>
-                    <h2 class="section-title">Nasıl bir konaklama arıyorsunuz?</h2>
-                    <p class="section-text">Otelden daireye, her seyahat tarzına uygun seçenekler sonuçlarda.</p>
-                </div>
+                <h2 class="section-title">Nasıl bir konaklama <em>arıyorsun?</em></h2>
+                <p class="section-text">Otelden daireye, her seyahat tarzına uygun seçenekler sonuçlarda.</p>
             </div>
 
             <div class="row g-3 g-lg-4">
@@ -348,44 +231,43 @@
                 <div class="col-6 col-lg-3">
                     <div class="type-card">
                         <span class="type-icon"><i class="bi bi-house-door"></i></span>
-                        <span class="type-name">Tatil Evleri</span>
-                        <span class="type-meta">Sakin ve size özel</span>
+                        <span class="type-name">Tatil evleri</span>
+                        <span class="type-meta">Sakin ve sana özel</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Features -->
     <section class="section">
         <div class="container">
-            <div class="section-head section-head-center">
-                <div>
-                    <h2 class="section-title">Neden Lagoona?</h2>
+            <div class="features-panel">
+                <div class="section-head section-head-light">
+                    <h2 class="section-title">Neden <em>Lagoona?</em></h2>
                     <p class="section-text">Doğru oteli bulmak için ihtiyacın olan her şey tek bir yerde.</p>
                 </div>
-            </div>
 
-            <div class="row g-4">
-                <div class="col-12 col-md-4">
-                    <div class="feature-card">
-                        <span class="feature-icon"><i class="bi bi-globe2"></i></span>
-                        <h3>Binlerce Otel</h3>
-                        <p>Dünyanın farklı şehirlerindeki konaklama seçeneklerini keşfedin.</p>
+                <div class="row g-4">
+                    <div class="col-12 col-md-4">
+                        <div class="feature-card">
+                            <span class="feature-icon"><i class="bi bi-globe2"></i></span>
+                            <h3>Binlerce otel</h3>
+                            <p>Dünyanın farklı şehirlerindeki konaklama seçeneklerini keşfet.</p>
+                        </div>
                     </div>
-                </div>
-                <div class="col-12 col-md-4">
-                    <div class="feature-card">
-                        <span class="feature-icon"><i class="bi bi-star"></i></span>
-                        <h3>Gerçek Puanlar</h3>
-                        <p>Misafir değerlendirmelerine göre otelleri kolayca karşılaştırın.</p>
+                    <div class="col-12 col-md-4">
+                        <div class="feature-card">
+                            <span class="feature-icon"><i class="bi bi-star"></i></span>
+                            <h3>Gerçek puanlar</h3>
+                            <p>Misafir değerlendirmelerine göre otelleri kolayca karşılaştır.</p>
+                        </div>
                     </div>
-                </div>
-                <div class="col-12 col-md-4">
-                    <div class="feature-card">
-                        <span class="feature-icon"><i class="bi bi-currency-exchange"></i></span>
-                        <h3>Farklı Para Birimleri</h3>
-                        <p>Fiyatları tercih ettiğiniz para biriminde görüntüleyin.</p>
+                    <div class="col-12 col-md-4">
+                        <div class="feature-card">
+                            <span class="feature-icon"><i class="bi bi-currency-exchange"></i></span>
+                            <h3>Farklı para birimleri</h3>
+                            <p>Fiyatları tercih ettiğin para biriminde görüntüle.</p>
+                        </div>
                     </div>
                 </div>
             </div>
