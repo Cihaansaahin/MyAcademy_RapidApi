@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.svg" alt="Lagoona - Booking.com API ile otel arama" width="100%">
+  <img src="docs/images/banner.png" alt="Lagoona - Booking.com API ile otel arama" width="100%">
 </p>
 
 # Lagoona – Otel Arama Uygulaması
@@ -10,13 +10,51 @@ M&Y Yazılım Akademi .NET bootcamp'i kapsamındaki **"Vaka Çalışması: Booki
 
 ## Ekran Görüntüleri
 
-| Ana sayfa ve arama formu | Otel listesi |
-|---|---|
-| ![Ana sayfa](docs/images/home.png) | ![Otel listesi](docs/images/hotel-list.png) |
+### Ana sayfa
 
-| Otel detayı | Yükleniyor ve hata durumları |
+Arama formu (şehir, tarihler, yetişkin/çocuk/oda sayısı, para birimi), perspektifli fotoğraf yığını ve popüler şehir kısayolları.
+
+![Ana sayfa](docs/images/home.png)
+
+| Popüler destinasyonlar | Neden Lagoona? |
 |---|---|
-| ![Otel detayı](docs/images/hotel-detail.png) | ![Yükleniyor göstergesi](docs/images/loading.png) |
+| ![Popüler destinasyonlar](docs/images/home-destinations.jpg) | ![Neden Lagoona](docs/images/home-features.jpg) |
+
+### Otel listesi
+
+Milano araması: ① konum ve ② otel listesi endpoint'lerinden gelen 7.000'i aşkın sonuç, sayfa başına 20 otel. Kartta fotoğraf, isim, yıldız, puan, değerlendirme sayısı, fiyat ve vergi notu var.
+
+![Otel listesi](docs/images/hotel-list.png)
+
+| Fareyle üzerine gelince öne eğilen kart, indirimli fiyat |
+|---|
+| ![Kart etkileşimi](docs/images/list-hover.jpg) |
+
+### Örnek otel detayı: UNA Hotels Galles Milano
+
+Listeden **UNA Hotels Galles Milano** (4 yıldız, 8,4 · 5.718 değerlendirme) seçildiğinde açılan sayfa. ③ detay ve ④ açıklama endpoint'leri aynı anda çağrılır. Galeri, adres, özellikler, açıklama ve fiyat özeti API'den gelir.
+
+![Otel detayı](docs/images/hotel-detail.png)
+
+| Otel hakkında (④ açıklama) | Popüler özellikler (③ detay) |
+|---|---|
+| ![Otel hakkında](docs/images/detail-about.jpg) | ![Popüler özellikler](docs/images/detail-facilities.jpg) |
+| **Konum** (adres ve merkeze uzaklık ③'ten, Google Haritalar linki) | **Uygun odalar** (tasarım gereği statik) |
+| ![Konum](docs/images/detail-location.jpg) | ![Uygun odalar](docs/images/detail-rooms.jpg) |
+| **Misafir değerlendirmeleri** (genel puan gerçek, çubuklar statik) | **Fotoğraf şeridi** (otelin tüm fotoğrafları) |
+| ![Değerlendirmeler](docs/images/detail-reviews.jpg) | ![Fotoğraf şeridi](docs/images/detail-photos.jpg) |
+
+Sağdaki **Konaklama Özeti** kartı sayfa kayarken sabit kalır: giriş-çıkış tarihi, gece, misafir sayısı ve ③'ten gelen fiyat dökümü (konaklama + vergi = toplam).
+
+### Mobil görünüm
+
+![Mobil görünüm](docs/images/mobile.png)
+
+### Hata ve yükleniyor durumları
+
+| Şehir bulunamadı | Yükleniyor göstergesi |
+|---|---|
+| ![Şehir bulunamadı](docs/images/error-city.jpg) | ![Yükleniyor](docs/images/loading.png) |
 
 ## Özellikler
 
