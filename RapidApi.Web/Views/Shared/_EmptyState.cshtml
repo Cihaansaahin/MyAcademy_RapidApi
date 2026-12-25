@@ -1,12 +1,11 @@
 @model EmptyStateViewModel
 
-
 <div class="empty-state @(Model.IsError ? "is-error" : null)" role="@(Model.IsError ? "alert" : "status")">
     <span class="empty-icon"><i class="bi @Model.Icon"></i></span>
     <h2>@Model.Title</h2>
     <p>@Model.Message</p>
     @if (Model.ButtonUrl is not null)
     {
-        <a href="@Model.ButtonUrl" class="btn btn-update">@Model.ButtonText</a>
+        <a href="@Model.ButtonUrl" class="btn-3d">@Model.ButtonText</a>
     }
 </div>

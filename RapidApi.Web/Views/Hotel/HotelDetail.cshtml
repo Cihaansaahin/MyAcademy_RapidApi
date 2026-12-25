@@ -3,10 +3,11 @@
     var search = Model.Search;
     ViewData["Title"] = Model.HasError ? "Otel Detayı" : Model.Name;
 
-    // Galeri: en fazla 5 fotoğraf. 5'ten azsa CSS düzeni ona göre değişir
-    var galleryCount = Math.Min(Model.PhotoUrls.Count, 5);
-    var galleryClass = galleryCount is > 0 and < 5 ? $"gallery-count-{galleryCount}" : null;
-    var hiddenPhotoCount = Model.PhotoUrls.Count - 4;   // 5. kutunun üstündeki "+N Fotoğraf"
+    var photos = Model.PhotoUrls;
+    var mainPhoto = photos.Count > 0 ? photos[0] : null;
+    var leftPhoto = photos.Count > 1 ? photos[1] : null;
+    var rightPhoto = photos.Count > 2 ? photos[2] : null;
+    var dotCount = Math.Min(photos.Count, 7);
 
     var errorState = new EmptyStateViewModel(
         "bi-wifi-off", "Otel bilgileri getirilemedi", Model.ErrorMessage ?? string.Empty, IsError: true,
@@ -17,7 +18,6 @@
     <link rel="stylesheet" href="~/css/hotel-detail.css" asp-append-version="true" />
 }
 
-@* Razor: HotelId ve arama bilgileri data-* özelliklerinde tutulur *@
 <main class="hotel-page"
       data-hotel-id="@Model.Id"
       data-city="@search.City"
@@ -25,8 +25,6 @@
       data-currency="@search.Currency">
 
     <div class="container">
-
-        <!-- Breadcrumb -->
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb sf-breadcrumb">
                 <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
@@ -35,91 +33,83 @@
                 <li class="breadcrumb-item active" aria-current="page">@(Model.HasError ? "Otel Detayı" : Model.Name)</li>
             </ol>
         </nav>
+    </div>
 
-        @if (Model.HasError)
-        {
+    @if (Model.HasError)
+    {
+        <div class="container">
             <partial name="_EmptyState" model="errorState" />
-        }
-        else
-        {
-            <div class="hotel-content">
+        </div>
+    }
+    else
+    {
+        <div class="hotel-content">
 
-                <!-- Hotel Heading -->
-                <section class="hotel-heading">
-                    <div class="heading-main">
-                        <h1 class="hotel-title">@Model.Name</h1>
-                        @if (Model.Stars > 0)
-                        {
-                            <div class="hotel-stars">
-                                <span class="stars" aria-label="@Model.Stars yıldız">@(new string('★', Model.Stars))</span>
-                                <span class="stars-text">@Model.Stars Yıldızlı Otel</span>
-                            </div>
-                        }
-                        <p class="hotel-address">
-                            <i class="bi bi-geo-alt"></i>
-                            <span>@Model.AddressText</span>
-                            <a href="#location" class="map-link">Haritada Göster</a>
-                        </p>
+            <section class="coverflow" aria-label="Otel fotoğrafları">
+                @if (mainPhoto is null)
+                {
+                    <div class="flow-main flow-empty">
+                        <i class="bi bi-image"></i>
+                        <span>Bu otel için fotoğraf bulunmuyor</span>
                     </div>
+                }
+                else
+                {
+                    if (leftPhoto is not null)
+                    {
+                        <a href="#hotelPhotos" class="flow-side flow-left" tabindex="-1" aria-hidden="true"><img src="@leftPhoto" alt=""></a>
+                    }
+                    if (rightPhoto is not null)
+                    {
+                        <a href="#hotelPhotos" class="flow-side flow-right" tabindex="-1" aria-hidden="true"><img src="@rightPhoto" alt=""></a>
+                    }
+                    <a href="#hotelPhotos" class="flow-main" aria-label="Tüm fotoğraflara git">
+                        <img src="@mainPhoto" alt="@Model.Name">
+                        <span class="flow-count glass"><i class="bi bi-images"></i> @photos.Count fotoğraf</span>
+                    </a>
+                    if (dotCount > 1)
+                    {
+                        <span class="flow-dots" aria-hidden="true">
+                            @for (var i = 0; i < dotCount; i++)
+                            {
+                                <span class="@(i == 0 ? "is-active" : null)"></span>
+                            }
+                        </span>
+                    }
+                }
+            </section>
 
-                    <div class="heading-side">
-                        <div class="heading-rating">
-                            <div class="rating-text">
-                                <strong>@Model.ScoreWord</strong>
-                                <span>@Model.ReviewCountText</span>
+            <div class="container">
+                <div class="detail-layout">
+
+                    <div class="detail-main">
+
+                        <section class="hotel-heading">
+                            @if (Model.Stars > 0)
+                            {
+                                <p class="hotel-stars"><span class="stars" aria-label="@Model.Stars yıldız">@(new string('★', Model.Stars))</span> @Model.Stars yıldızlı otel</p>
+                            }
+                            <div class="heading-row">
+                                <h1 class="hotel-title">@Model.Name</h1>
+                                <div class="heading-actions">
+                                    <button type="button" class="icon-btn fav-btn" aria-label="Favorilere ekle"><i class="bi bi-heart"></i></button>
+                                    <button type="button" class="icon-btn" aria-label="Paylaş"><i class="bi bi-share"></i></button>
+                                </div>
                             </div>
-                            @if (Model.HasReview)
-                            {
-                                <span class="rating-score rating-score-lg">@Model.ScoreText</span>
-                            }
-                            else
-                            {
-                                <span class="rating-score rating-score-lg is-new" aria-hidden="true"><i class="bi bi-stars"></i></span>
-                            }
-                        </div>
-                        <div class="heading-actions">
-                            <button type="button" class="icon-btn fav-btn" aria-label="Favorilere ekle"><i class="bi bi-heart"></i></button>
-                            <button type="button" class="icon-btn" aria-label="Paylaş"><i class="bi bi-share"></i></button>
-                        </div>
-                    </div>
-                </section>
+                            <p class="hotel-address">
+                                <i class="bi bi-geo-alt"></i>
+                                <span>@Model.AddressText</span>
+                                @if (Model.DistanceText.Length > 0)
+                                {
+                                    <span class="address-sep">·</span>
+                                    <span>@Model.DistanceText</span>
+                                }
+                                <a href="#location" class="map-link">Haritada göster</a>
+                            </p>
+                        </section>
 
-                <!-- Hotel Gallery: API'deki oda fotoğrafları, [0] büyük, [1]-[4] küçük -->
-                <section class="hotel-gallery @galleryClass" aria-label="Otel fotoğrafları">
-                    @if (galleryCount == 0)
-                    {
-                        <div class="gallery-item gallery-empty">
-                            <i class="bi bi-image"></i>
-                            <span>Bu otel için fotoğraf bulunmuyor</span>
-                        </div>
-                    }
-                    @for (var i = 0; i < galleryCount; i++)
-                    {
-                        var isMain = i == 0;
-                        var isMore = i == 4 && hiddenPhotoCount > 1;
-
-                        <a href="#hotelPhotos" class="gallery-item @(isMain ? "gallery-main" : null) @(isMore ? "gallery-more" : null)">
-                            <img src="@Model.PhotoUrls[i]" alt="@Model.Name fotoğraf @(i + 1)" loading="@(isMain ? "eager" : "lazy")">
-                            @if (isMore)
-                            {
-                                <span class="gallery-overlay"><i class="bi bi-images"></i> +@hiddenPhotoCount Fotoğraf</span>
-                            }
-                            else if (!isMain)
-                            {
-                                <span class="gallery-tag">Oda</span>
-                            }
-                        </a>
-                    }
-                </section>
-
-                <div class="row g-4 g-xl-5 detail-layout">
-
-                    <!-- Sol kolon: detay içerikleri -->
-                    <div class="col-lg-8">
-
-                        <!-- Hotel About: ④ get-description -->
                         <section class="detail-block" id="about">
-                            <h2 class="block-title">Otel Hakkında</h2>
+                            <h2 class="block-title">Otel <em>hakkında</em></h2>
                             <div class="about-text">
                                 @if (Model.DescriptionParagraphs.Count == 0)
                                 {
@@ -131,7 +121,6 @@
                                 }
                             </div>
 
-                            @* Statik (tasarımdaki gibi) *@
                             <ul class="tag-list">
                                 <li><i class="bi bi-buildings"></i> Şehir Merkezi</li>
                                 <li><i class="bi bi-pin-map"></i> Merkezi Konum</li>
@@ -142,7 +131,7 @@
                             @if (Model.ImportantInfo.Count > 0)
                             {
                                 <div class="important-info">
-                                    <h3><i class="bi bi-info-circle"></i> Önemli Bilgiler</h3>
+                                    <h3><i class="bi bi-info-circle"></i> Önemli bilgiler</h3>
                                     <ul>
                                         @foreach (var info in Model.ImportantInfo)
                                         {
@@ -153,29 +142,25 @@
                             }
                         </section>
 
-                        <!-- Facilities: ③ facilities_block -->
                         <section class="detail-block" id="facilities">
-                            <h2 class="block-title">Popüler Özellikler</h2>
+                            <h2 class="block-title">Popüler <em>özellikler</em></h2>
                             @if (Model.Facilities.Count == 0)
                             {
                                 <p class="block-text">Bu otel için özellik bilgisi bulunmuyor.</p>
                             }
-                            <div class="row g-3 facility-grid">
+                            <div class="facility-grid">
                                 @foreach (var facility in Model.Facilities)
                                 {
-                                    <div class="col-6 col-md-4">
-                                        <div class="facility-item">
-                                            <span class="facility-icon"><i class="bi @facility.Icon"></i></span>
-                                            <span class="facility-text"><strong>@facility.Name</strong></span>
-                                        </div>
+                                    <div class="facility-tile">
+                                        <span class="facility-icon"><i class="bi @facility.Icon"></i></span>
+                                        <span class="facility-name">@facility.Name</span>
                                     </div>
                                 }
                             </div>
                         </section>
 
-                        <!-- Location: adres ve merkeze uzaklık ③'ten, harita ve yakın yerler statik -->
                         <section class="detail-block" id="location">
-                            <h2 class="block-title">Otel Konumu</h2>
+                            <h2 class="block-title">Otel <em>konumu</em></h2>
                             <div class="location-card">
                                 <div class="map-placeholder" aria-label="Otel konumu haritası" role="img">
                                     <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -209,7 +194,6 @@
                                         <i class="bi bi-geo-alt-fill"></i>
                                     </div>
                                 </div>
-
                                 <div class="location-body">
                                     <p class="location-address">
                                         <i class="bi bi-geo-alt"></i>
@@ -217,13 +201,11 @@
                                             @Model.AddressText
                                             @if (Model.DistanceText.Length > 0)
                                             {
-                                                <small class="d-block text-muted">@Model.DistanceText</small>
+                                                <small class="location-distance">@Model.DistanceText</small>
                                             }
-                                            <a href="@Model.MapUrl" class="map-link" target="_blank" rel="noopener">Google Haritalar'da aç</a>
+                                            <a href="@Model.MapUrl" class="map-link" target="_blank" rel="noopener">Google Haritalar'da aç <i class="bi bi-box-arrow-up-right"></i></a>
                                         </span>
                                     </p>
-
-                                    @* Statik (tasarımdaki gibi) *@
                                     <ul class="nearby-list">
                                         <li><span><i class="bi bi-train-front"></i> Milano Centrale</span><strong>450 m</strong></li>
                                         <li><span><i class="bi bi-bag"></i> Corso Buenos Aires</span><strong>1,2 km</strong></li>
@@ -235,13 +217,11 @@
                             </div>
                         </section>
 
-                        <!-- Rooms: başlıktaki tarih/misafir aramadan, oda kartları statik -->
                         <section class="detail-block" id="rooms">
                             <div class="block-head">
-                                <h2 class="block-title">Uygun Odalar</h2>
-                                <p class="block-text">@Model.CheckInText - @Model.CheckOutText · @search.Nights Gece · @Model.GuestsText</p>
+                                <h2 class="block-title">Uygun <em>odalar</em></h2>
+                                <p class="block-text">@Model.CheckInText - @Model.CheckOutText · @search.Nights gece · @Model.GuestsText</p>
                             </div>
-
                             <div class="room-list">
 
                                 <article class="room-card" data-room-id="R-201">
@@ -326,10 +306,8 @@
                             </div>
                         </section>
 
-                        <!-- Reviews: puan kutusu gerçek (listeden + ③), çubuklar ve yorumlar statik -->
                         <section class="detail-block" id="reviews">
-                            <h2 class="block-title">Misafir Değerlendirmeleri</h2>
-
+                            <h2 class="block-title">Misafir <em>değerlendirmeleri</em></h2>
                             <div class="review-summary">
                                 <div class="review-score-box">
                                     <span class="review-big">@(Model.HasReview ? Model.ScoreText : "–")</span>
@@ -368,8 +346,8 @@
                                         <span class="bar-value">8,6</span>
                                     </div>
                                 </div>
+                            
                             </div>
-
                             <div class="row g-3 mt-1">
                                 <div class="col-md-6">
                                     <figure class="review-card">
@@ -393,28 +371,31 @@
                                 </div>
                             </div>
                         </section>
-
                     </div>
 
-                    <!-- Booking Summary: aramadan + ③ composite_price_breakdown -->
-                    <aside class="col-lg-4">
-                        <div class="booking-card">
-                            <h2 class="booking-title">Konaklama Özeti</h2>
-                            <dl class="booking-list">
-                                <div><dt><i class="bi bi-box-arrow-in-right"></i> Giriş</dt><dd>@Model.CheckInText</dd></div>
-                                <div><dt><i class="bi bi-box-arrow-right"></i> Çıkış</dt><dd>@Model.CheckOutText</dd></div>
-                                <div><dt><i class="bi bi-moon"></i> Süre</dt><dd>@search.Nights Gece</dd></div>
-                                <div><dt><i class="bi bi-people"></i> Misafir</dt><dd>@Model.GuestsText</dd></div>
-                                <div><dt><i class="bi bi-door-closed"></i> Oda</dt><dd>@search.Rooms Oda</dd></div>
+                    <aside class="detail-aside">
+                        <div class="booking-card glass">
+                            <div class="booking-score">
+                                <span class="booking-score-text"><strong>@Model.ScoreWord</strong><small>@Model.ReviewCountText</small></span>
+                                @if (Model.HasReview)
+                                {
+                                    <span class="score-cube">@Model.ScoreText</span>
+                                }
+                                else
+                                {
+                                    <span class="score-cube score-cube-new" aria-hidden="true"><i class="bi bi-stars"></i></span>
+                                }
+                            </div>
+
+                            <dl class="booking-grid">
+                                <div><dt>Giriş</dt><dd>@Model.CheckInText</dd></div>
+                                <div><dt>Çıkış</dt><dd>@Model.CheckOutText</dd></div>
+                                <div><dt>Süre</dt><dd>@search.Nights gece</dd></div>
+                                <div><dt>Misafir</dt><dd>@Model.GuestsText</dd></div>
                             </dl>
 
                             @if (Model.PriceText.Length > 0)
                             {
-                                <div class="booking-price">
-                                    <span class="price-meta">Başlangıç fiyatı</span>
-                                    <span class="price price-lg">@Model.PriceText</span>
-                                    <span class="price-meta">@search.Nights gece için</span>
-                                </div>
                                 <dl class="booking-total">
                                     <div><dt>Konaklama</dt><dd>@Model.PriceText</dd></div>
                                     <div><dt>Vergiler ve ücretler</dt><dd>@(Model.TaxText ?? "Dahil")</dd></div>
@@ -423,33 +404,27 @@
                             }
                             else
                             {
-                                <div class="booking-price">
-                                    <span class="price-meta">Bu tarihler için fiyat bilgisi alınamadı.</span>
-                                </div>
+                                <p class="booking-empty">Bu tarihler için fiyat bilgisi alınamadı.</p>
                             }
 
-                            <a href="#rooms" class="btn btn-book w-100">
-                                <i class="bi bi-door-open"></i> Oda Seç
-                            </a>
+                            <a href="#rooms" class="btn-3d btn-3d-dark w-100"><i class="bi bi-door-open"></i> Oda seç</a>
 
-                            @* Statik (tasarımdaki gibi) *@
                             <ul class="trust-list">
-                                <li><i class="bi bi-check2"></i> Anında Onay</li>
-                                <li><i class="bi bi-check2"></i> Güvenli İşlem</li>
-                                <li><i class="bi bi-check2"></i> Ücretsiz İptal Seçenekleri</li>
+                                <li><i class="bi bi-check2"></i> Anında onay</li>
+                                <li><i class="bi bi-check2"></i> Güvenli işlem</li>
+                                <li><i class="bi bi-check2"></i> Ücretsiz iptal seçenekleri</li>
                             </ul>
                         </div>
                     </aside>
                 </div>
 
-                <!-- Hotel Photos Slider: tüm fotoğraflar -->
-                @if (Model.PhotoUrls.Count > 0)
+                @if (photos.Count > 0)
                 {
                     <section class="detail-block photos-block" id="hotelPhotos">
                         <div class="photos-head">
                             <div>
-                                <h2 class="block-title">@Model.Name Fotoğrafları</h2>
-                                <p class="block-text">Odaları, ortak alanları ve otelin sunduğu imkanları daha yakından inceleyin.</p>
+                                <h2 class="block-title">@Model.Name <em>fotoğrafları</em></h2>
+                                <p class="block-text">Odaları ve otelin sunduğu imkanları daha yakından incele.</p>
                             </div>
                             <div class="slider-nav">
                                 <button type="button" class="slider-btn" data-dir="-1" aria-label="Önceki fotoğraflar"><i class="bi bi-chevron-left"></i></button>
@@ -458,7 +433,7 @@
                         </div>
 
                         <div class="photo-track" id="photoTrack" tabindex="0" aria-label="Otel fotoğrafları kaydırılabilir alan">
-                            @foreach (var photoUrl in Model.PhotoUrls)
+                            @foreach (var photoUrl in photos)
                             {
                                 <figure class="photo-item">
                                     <a href="@photoUrl" class="photo-frame" target="_blank" rel="noopener" aria-label="Fotoğrafı büyüt">
@@ -471,10 +446,9 @@
                         </div>
                     </section>
                 }
-
             </div>
-        }
-    </div>
+        </div>
+    }
 </main>
 
 @section Scripts {

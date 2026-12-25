@@ -1,64 +1,58 @@
 @model HotelCardViewModel
 
-@* Tek bir otel kartı. HotelList.cshtml her otel için çağırır.
-   ViewData["CityName"] ve ViewData["PriceMeta"] liste sayfasından gelir. *@
 <article class="hotel-card" data-hotel-id="@Model.Id">
     <div class="hotel-media">
-        @if (Model.PhotoUrl is not null)
-        {
-            <img src="@Model.PhotoUrl" alt="@Model.Name" loading="lazy">
-        }
-        else
-        {
-            <span class="media-placeholder" aria-hidden="true"><i class="bi bi-building"></i></span>
-        }
-        <button type="button" class="fav-btn" aria-label="Favorilere ekle"><i class="bi bi-heart"></i></button>
-    </div>
-
-    <div class="hotel-info">
-        <h3 class="hotel-name"><a href="@Model.DetailUrl">@Model.Name</a></h3>
-
-        @if (Model.Stars > 0)
-        {
-            <div class="hotel-stars">
-                <span class="stars" aria-label="@Model.Stars yıldız">@(new string('★', Model.Stars))</span>
-                <span class="stars-text">@Model.Stars Yıldızlı</span>
-            </div>
-        }
-
-        <p class="hotel-meta"><i class="bi bi-geo-alt"></i> @ViewData["CityName"]</p>
-
-        @if (Model.Badge is not null)
-        {
-            <span class="deal-badge"><i class="bi bi-check2-circle"></i> @Model.Badge</span>
-        }
-    </div>
-
-    <div class="hotel-side">
-        <div class="rating">
-            <div class="rating-text">
-                <strong>@Model.ScoreWord</strong>
-                <span>@Model.ReviewCountText</span>
-            </div>
-            @if (Model.HasReview)
+        <a href="@Model.DetailUrl" class="hotel-media-link" tabindex="-1" aria-hidden="true">
+            @if (Model.PhotoUrl is not null)
             {
-                <span class="rating-score">@Model.ScoreText</span>
+                <img src="@Model.PhotoUrl" alt="" loading="lazy">
             }
             else
             {
-                <span class="rating-score is-new" aria-hidden="true"><i class="bi bi-stars"></i></span>
+                <span class="media-placeholder"><i class="bi bi-building"></i></span>
             }
-        </div>
+        </a>
 
-        <div class="price-box">
-            <span class="price-meta">@ViewData["PriceMeta"]</span>
+        @if (Model.HasReview)
+        {
+            <span class="media-chip"><span class="media-score">@Model.ScoreText</span>@Model.ScoreWord</span>
+        }
+        else
+        {
+            <span class="media-chip media-chip-new">Yeni ilan</span>
+        }
+
+        <button type="button" class="fav-btn" aria-label="Favorilere ekle"><i class="bi bi-heart"></i></button>
+
+        <span class="price-tag @(Model.HasReview ? "price-tag-accent" : null)">
             @if (Model.OldPriceText is not null)
             {
-                <span class="price-old">@Model.OldPriceText</span>
+                <s class="price-old">@Model.OldPriceText</s>
             }
             <span class="price">@Model.PriceText</span>
-            <span class="price-note">@Model.TaxNote</span>
-            <a href="@Model.DetailUrl" class="btn btn-detail">Detayları Gör</a>
+        </span>
+    </div>
+
+    <div class="hotel-body">
+        <h3 class="hotel-name"><a href="@Model.DetailUrl">@Model.Name</a></h3>
+
+        <p class="hotel-meta">
+            @if (Model.Stars > 0)
+            {
+                <span class="stars" aria-label="@Model.Stars yıldız">@(new string('★', Model.Stars))</span>
+            }
+            <span>@ViewData["CityName"]</span>
+            <span>@Model.ReviewCountText</span>
+        </p>
+
+        <p class="hotel-price-note">@ViewData["PriceMeta"] · @Model.TaxNote</p>
+
+        <div class="hotel-foot">
+            @if (Model.Badge is not null)
+            {
+                <span class="deal-badge"><i class="bi bi-check2-circle"></i> @Model.Badge</span>
+            }
+            <a href="@Model.DetailUrl" class="detail-link">Detayları gör <i class="bi bi-arrow-right"></i></a>
         </div>
     </div>
 </article>
