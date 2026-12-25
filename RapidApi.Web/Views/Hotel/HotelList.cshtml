@@ -3,17 +3,15 @@
     var search = Model.Search;
     ViewData["Title"] = $"{search.City} Otelleri";
     ViewData["Description"] = $"{search.City} bölgesindeki konaklama seçeneklerini keşfedin.";
-
-    // _HotelCard partial'ları bu iki değeri ViewData'dan okur
     ViewData["CityName"] = search.City;
-    ViewData["PriceMeta"] = $"{search.Nights} gece, {Model.GuestsText.ToLower(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))}";
+    ViewData["PriceMeta"] = $"{search.Nights} gece";
 
     var listUrl = Url.Action("HotelList");
     string PageUrl(int pageNumber) => $"{listUrl}{Model.QueryForPage(pageNumber)}";
+    string SortUrl(string sortKey) => $"{listUrl}{Model.StayQuery}&SortBy={sortKey}";
     var firstVisible = Model.VisiblePages.FirstOrDefault();
     var lastVisible = Model.VisiblePages.LastOrDefault();
 
-    // Boş sonuç ve hata kutularının içeriği
     var errorState = new EmptyStateViewModel(
         "bi-wifi-off", "Sonuçlar getirilemedi", Model.ErrorMessage ?? string.Empty, IsError: true,
         ButtonText: "Tekrar dene", ButtonUrl: $"{Context.Request.Path}{Context.Request.QueryString}");
@@ -28,92 +26,55 @@
     <link rel="stylesheet" href="~/css/hotel-list.css" asp-append-version="true" />
 }
 
-<main>
+<main class="list-page">
 
-    <!-- Search Summary -->
-    <section class="search-summary">
+    <section class="list-hero">
         <div class="container">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb sf-breadcrumb">
-                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
-                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Oteller</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">@search.City</li>
-                </ol>
-            </nav>
-
-            <h1 class="page-title">@search.City Otelleri</h1>
-            <p class="page-text">@search.City bölgesindeki konaklama seçeneklerini keşfedin.</p>
-
-            <!-- Aramayı Güncelle: LocationId gönderilmez, şehir değişmiş olabilir → yeniden aranır -->
-            <form class="summary-panel" asp-action="HotelList" method="get" role="search">
-                <div class="row g-2 g-lg-0 align-items-stretch">
-                    <div class="col-12 col-md-6 col-lg-3">
-                        <label class="summary-field" for="sCity">
-                            <i class="bi bi-geo-alt"></i>
-                            <span class="summary-body">
-                                <span class="summary-label">Lokasyon</span>
-                                <input type="text" id="sCity" name="City" class="summary-input" value="@search.City" required>
-                            </span>
-                        </label>
-                    </div>
-                    <div class="col-6 col-md-3 col-lg">
-                        <label class="summary-field" for="sCheckIn">
-                            <i class="bi bi-calendar3"></i>
-                            <span class="summary-body">
-                                <span class="summary-label">Giriş</span>
-                                <input type="date" id="sCheckIn" name="CheckIn" class="summary-input" value="@search.CheckIn.ToString("yyyy-MM-dd")">
-                            </span>
-                        </label>
-                    </div>
-                    <div class="col-6 col-md-3 col-lg">
-                        <label class="summary-field" for="sCheckOut">
-                            <i class="bi bi-calendar3"></i>
-                            <span class="summary-body">
-                                <span class="summary-label">Çıkış</span>
-                                <input type="date" id="sCheckOut" name="CheckOut" class="summary-input" value="@search.CheckOut.ToString("yyyy-MM-dd")">
-                            </span>
-                        </label>
-                    </div>
-                    <div class="col-12 col-md-4 col-lg">
-                        <div class="summary-field">
-                            <i class="bi bi-people"></i>
-                            <span class="summary-body">
-                                <span class="summary-label">Misafir</span>
-                                <span class="summary-value">@Model.GuestsText</span>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-auto">
-                        <div class="summary-field">
-                            <i class="bi bi-door-closed"></i>
-                            <span class="summary-body">
-                                <span class="summary-label">Oda</span>
-                                <span class="summary-value">@search.Rooms Oda</span>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-4 col-lg-auto">
-                        <label class="summary-field" for="sCurrency">
-                            <span class="summary-body">
-                                <span class="summary-label">Para Birimi</span>
-                                <select id="sCurrency" name="Currency" class="summary-input summary-select">
-                                    @foreach (var currency in SearchViewModel.Currencies)
-                                    {
-                                        <option value="@currency" selected="@(currency == search.Currency)">@currency</option>
-                                    }
-                                </select>
-                            </span>
-                        </label>
-                    </div>
-                    <div class="col-12 col-lg-auto summary-btn-col">
-                        <button type="submit" class="btn btn-update w-100" aria-label="Aramayı Güncelle">
-                            <i class="bi bi-search"></i>
-                            <span class="btn-update-label">Aramayı Güncelle</span>
-                        </button>
-                    </div>
+            <form class="summary-bar" asp-action="HotelList" method="get" role="search">
+                <label class="summary-field summary-field-city" for="sCity">
+                    <i class="bi bi-geo-alt"></i>
+                    <span class="summary-body">
+                        <span class="summary-label">Nereye</span>
+                        <input type="text" id="sCity" name="City" class="summary-input" value="@search.City" required>
+                    </span>
+                </label>
+                <label class="summary-field" for="sCheckIn">
+                    <i class="bi bi-calendar3"></i>
+                    <span class="summary-body">
+                        <span class="summary-label">Giriş</span>
+                        <input type="date" id="sCheckIn" name="CheckIn" class="summary-input" value="@search.CheckIn.ToString("yyyy-MM-dd")">
+                    </span>
+                </label>
+                <label class="summary-field" for="sCheckOut">
+                    <i class="bi bi-calendar3"></i>
+                    <span class="summary-body">
+                        <span class="summary-label">Çıkış</span>
+                        <input type="date" id="sCheckOut" name="CheckOut" class="summary-input" value="@search.CheckOut.ToString("yyyy-MM-dd")">
+                    </span>
+                </label>
+                <div class="summary-field summary-field-static">
+                    <i class="bi bi-people"></i>
+                    <span class="summary-body">
+                        <span class="summary-label">Misafir</span>
+                        <span class="summary-value">@Model.GuestsText · @search.Rooms oda</span>
+                    </span>
                 </div>
+                <label class="summary-field summary-field-currency" for="sCurrency">
+                    <span class="summary-body">
+                        <span class="summary-label">Para birimi</span>
+                        <select id="sCurrency" name="Currency" class="summary-input summary-select">
+                            @foreach (var currency in SearchViewModel.Currencies)
+                            {
+                                <option value="@currency" selected="@(currency == search.Currency)">@currency</option>
+                            }
+                        </select>
+                    </span>
+                </label>
+                <button type="submit" class="btn-3d btn-update" aria-label="Aramayı güncelle">
+                    <i class="bi bi-search"></i>
+                    <span class="btn-update-label">Güncelle</span>
+                </button>
 
-                @* Misafir ve oda bu formda değiştirilmiyor (tasarımda da sabit), değerleri taşınıyor *@
                 <input type="hidden" name="Adults" value="@search.Adults">
                 <input type="hidden" name="Children" value="@search.Children">
                 @foreach (var age in search.ChildrenAges)
@@ -123,99 +84,98 @@
                 <input type="hidden" name="Rooms" value="@search.Rooms">
                 <input type="hidden" name="SortBy" value="@search.SortBy">
             </form>
+
+            <div class="list-head">
+                <div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb sf-breadcrumb">
+                            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Oteller</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">@search.City</li>
+                        </ol>
+                    </nav>
+                    @if (Model.HasError)
+                    {
+                        <h1 class="list-title">@search.City otelleri</h1>
+                    }
+                    else
+                    {
+                        <h1 class="list-title">@search.City için <em>@Model.TotalRecordsText</em> konaklama</h1>
+                        <p class="list-meta">@Model.DateRangeText · @Model.GuestsText</p>
+                    }
+                </div>
+
+                @if (!Model.HasError && !Model.IsEmpty)
+                {
+                    <nav class="sort-tabs" aria-label="Sırala">
+                        @foreach (var option in SearchViewModel.SortOptions)
+                        {
+                            <a href="@SortUrl(option.Key)" class="sort-tab @(option.Key == search.SortBy ? "is-active" : null)" aria-current="@(option.Key == search.SortBy ? "true" : null)">@option.Value</a>
+                        }
+                    </nav>
+                }
+            </div>
         </div>
     </section>
 
     <section class="results-section">
         <div class="container">
-
             @if (Model.HasError)
             {
-                @* API'ye ulaşılamadı / limit doldu *@
                 <partial name="_EmptyState" model="errorState" />
+            }
+            else if (Model.IsEmpty)
+            {
+                <partial name="_EmptyState" model="emptyState" />
             }
             else
             {
-                @* Results Toolbar *@
-                <div class="results-toolbar">
-                    <div class="results-count">
-                        <h2>@search.City için <strong>@Model.TotalRecordsText konaklama</strong> bulundu</h2>
-                        <span>@Model.DateRangeText</span>
-                    </div>
-
-                    @if (!Model.IsEmpty)
+                <div class="hotel-grid">
+                    @foreach (var hotel in Model.Hotels)
                     {
-                        <div class="toolbar-actions">
-                            <div class="sort-box">
-                                <label for="sortBy"><i class="bi bi-arrow-down-up"></i> Sırala</label>
-                                @* Her seçeneğin değeri o sıralamanın adresi; site.js seçilince oraya gider *@
-                                <select id="sortBy" class="form-select sort-select" data-navigate>
-                                    @foreach (var option in SearchViewModel.SortOptions)
-                                    {
-                                        <option value="@($"{listUrl}{Model.StayQuery}&SortBy={option.Key}")" selected="@(option.Key == search.SortBy)">@option.Value</option>
-                                    }
-                                </select>
-                            </div>
-                        </div>
+                        <partial name="_HotelCard" model="hotel" />
                     }
                 </div>
 
-                if (Model.IsEmpty)
+                @if (Model.TotalPages > 1)
                 {
-                    @* API'den sonuç dönmedi *@
-                    <partial name="_EmptyState" model="emptyState" />
-                }
-                else
-                {
-                    @* Hotel Results *@
-                    <div class="hotel-list">
-                        @foreach (var hotel in Model.Hotels)
-                        {
-                            <partial name="_HotelCard" model="hotel" />
-                        }
-                    </div>
+                    <nav class="pagination-wrap" aria-label="Sonuç sayfaları">
+                        <span class="pagination-info">Sayfa @search.Page / @Model.TotalPages</span>
+                        <ul class="pagination sf-pagination mb-0">
+                            <li class="page-item @(search.Page == 1 ? "disabled" : null)">
+                                <a class="page-link" href="@PageUrl(search.Page - 1)" aria-label="Önceki sayfa"><i class="bi bi-chevron-left"></i></a>
+                            </li>
 
-                    @* Pagination *@
-                    if (Model.TotalPages > 1)
-                    {
-                        <nav class="pagination-wrap" aria-label="Sonuç sayfaları">
-                            <span class="pagination-info">Sayfa @search.Page / @Model.TotalPages</span>
-                            <ul class="pagination sf-pagination mb-0">
-                                <li class="page-item @(search.Page == 1 ? "disabled" : null)">
-                                    <a class="page-link" href="@PageUrl(search.Page - 1)" aria-label="Önceki sayfa"><i class="bi bi-chevron-left"></i></a>
+                            @if (firstVisible > 1)
+                            {
+                                <li class="page-item"><a class="page-link" href="@PageUrl(1)">1</a></li>
+                                if (firstVisible > 2)
+                                {
+                                    <li class="page-item disabled"><span class="page-link">…</span></li>
+                                }
+                            }
+
+                            @foreach (var pageNumber in Model.VisiblePages)
+                            {
+                                <li class="page-item @(pageNumber == search.Page ? "active" : null)" aria-current="@(pageNumber == search.Page ? "page" : null)">
+                                    <a class="page-link" href="@PageUrl(pageNumber)">@pageNumber</a>
                                 </li>
+                            }
 
-                                @if (firstVisible > 1)
+                            @if (lastVisible < Model.TotalPages)
+                            {
+                                if (lastVisible < Model.TotalPages - 1)
                                 {
-                                    <li class="page-item"><a class="page-link" href="@PageUrl(1)">1</a></li>
-                                    if (firstVisible > 2)
-                                    {
-                                        <li class="page-item disabled"><span class="page-link">…</span></li>
-                                    }
+                                    <li class="page-item disabled"><span class="page-link">…</span></li>
                                 }
+                                <li class="page-item"><a class="page-link" href="@PageUrl(Model.TotalPages)">@Model.TotalPages</a></li>
+                            }
 
-                                @foreach (var pageNumber in Model.VisiblePages)
-                                {
-                                    <li class="page-item @(pageNumber == search.Page ? "active" : null)" aria-current="@(pageNumber == search.Page ? "page" : null)">
-                                        <a class="page-link" href="@PageUrl(pageNumber)">@pageNumber</a>
-                                    </li>
-                                }
-
-                                @if (lastVisible < Model.TotalPages)
-                                {
-                                    if (lastVisible < Model.TotalPages - 1)
-                                    {
-                                        <li class="page-item disabled"><span class="page-link">…</span></li>
-                                    }
-                                    <li class="page-item"><a class="page-link" href="@PageUrl(Model.TotalPages)">@Model.TotalPages</a></li>
-                                }
-
-                                <li class="page-item @(search.Page >= Model.TotalPages ? "disabled" : null)">
-                                    <a class="page-link" href="@PageUrl(search.Page + 1)" aria-label="Sonraki sayfa"><i class="bi bi-chevron-right"></i></a>
-                                </li>
-                            </ul>
-                        </nav>
-                    }
+                            <li class="page-item @(search.Page >= Model.TotalPages ? "disabled" : null)">
+                                <a class="page-link" href="@PageUrl(search.Page + 1)" aria-label="Sonraki sayfa"><i class="bi bi-chevron-right"></i></a>
+                            </li>
+                        </ul>
+                    </nav>
                 }
             }
         </div>
