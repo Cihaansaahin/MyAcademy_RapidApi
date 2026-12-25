@@ -1,35 +1,39 @@
-
-/* ---------- Tasarım değişkenleri ---------- */
 :root {
-    --sf-ink: #0F2A33; /* Başlıklar, koyu metin, footer */
-    --sf-text: #46606A; /* Gövde metni */
-    --sf-muted: #6B8590; /* Yardımcı metin */
-    --sf-primary: #0F766E; /* Ana aksiyon (lagün yeşili) */
-    --sf-primary-dark: #115E59; /* Hover */
-    --sf-primary-soft: #E3F4F1; /* İkon arka planları, açık vurgu */
-    --sf-primary-rgb: 15, 118, 110; /* Ana rengin RGB hali: rgba(var(--sf-primary-rgb), .35) */
+    --sf-ink: #0F2A33;
+    --sf-text: #46606A;
+    --sf-muted: #6B8590;
+    --sf-primary: #0F766E;
+    --sf-primary-dark: #115E59;
+    --sf-primary-soft: #E3F4F1;
+    --sf-primary-rgb: 15, 118, 110;
+    --sf-ink-rgb: 15, 42, 51;
     --sf-bg: #FFFFFF;
-    --sf-bg-soft: #F3F8F7; /* Bölüm arka planı */
-    --sf-line: #E1ECEA;
-    --sf-photo-bg: #D5EEEA; /* Fotoğraf yüklenene kadar görünen zemin */
-    --sf-footer-accent: #7FD6CB; /* Footer'daki logo vurgusu */
+    --sf-bg-soft: #F5F1E9;
+    --sf-cream-deep: #EBE5D9;
+    --sf-line: #E8E2D6;
+    --sf-photo-bg: #E4EFEA;
+    --sf-footer-accent: #7FD6CB;
     --sf-success: #15803D;
     --sf-success-soft: #E7F6EC;
     --sf-star: #F2A93B;
-    --sf-radius-sm: 10px;
-    --sf-radius: 16px;
-    --sf-radius-lg: 24px;
-    --sf-shadow-sm: 0 2px 8px rgba(15, 42, 51, 0.05);
-    --sf-shadow: 0 10px 30px rgba(15, 42, 51, 0.08);
-    --sf-shadow-lg: 0 24px 60px rgba(15, 42, 51, 0.12);
-    --sf-font: "Manrope", "Segoe UI", Roboto, Arial, sans-serif;
+    --sf-radius-sm: 12px;
+    --sf-radius: 18px;
+    --sf-radius-lg: 28px;
+    --sf-shadow-sm: 0 1px 0 #FFFFFF inset, 0 6px 16px rgba(15, 42, 51, 0.06);
+    --sf-shadow: 0 1px 0 #FFFFFF inset, 0 20px 40px rgba(15, 42, 51, 0.10);
+    --sf-shadow-lg: 0 1px 0 #FFFFFF inset, 0 2px 4px rgba(15, 42, 51, 0.04), 0 30px 70px rgba(15, 42, 51, 0.16);
+    --sf-shadow-float: 0 50px 90px rgba(15, 42, 51, 0.28), 0 12px 24px rgba(15, 42, 51, 0.14);
+    --sf-glass: rgba(255, 255, 255, 0.78);
+    --sf-glass-line: rgba(255, 255, 255, 0.95);
+    --sf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --sf-font: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    --sf-serif: "Fraunces", Georgia, "Times New Roman", serif;
 }
 
-/* ---------- Genel ---------- */
 body {
     font-family: var(--sf-font);
     color: var(--sf-text);
-    background: var(--sf-bg);
+    background: var(--sf-bg-soft);
     font-size: 1rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -37,8 +41,9 @@ body {
 
 h1, h2, h3, h4 {
     color: var(--sf-ink);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: var(--sf-serif);
+    font-weight: 400;
+    letter-spacing: -0.025em;
 }
 
 a {
@@ -55,62 +60,107 @@ a {
     outline-offset: 2px;
 }
 
-/* ---------- Header / Navbar ---------- */
-.site-header {
-    background: var(--sf-bg-soft);
+.serif {
+    font-family: var(--sf-serif);
 }
 
-    .site-header .navbar {
-        padding: 1.25rem 0;
-    }
-
-.brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
+.glass {
+    background: var(--sf-glass);
+    border: 1px solid var(--sf-glass-line);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
 }
 
-.brand-mark {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    background: var(--sf-primary);
-    color: #fff;
+.btn-3d {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.05rem;
+    gap: 0.5rem;
+    border: 0;
+    border-radius: var(--sf-radius);
+    background: var(--sf-primary);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.85rem 1.6rem;
+    box-shadow: 0 -3px 0 rgba(0, 0, 0, 0.15) inset, 0 12px 24px rgba(var(--sf-primary-rgb), 0.35);
+    transition: transform 0.2s var(--sf-ease), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-3d:hover,
+.btn-3d:focus-visible {
+    background: var(--sf-primary-dark);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-3d:active {
+    transform: translateY(1px);
+    box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.15) inset, 0 6px 12px rgba(var(--sf-primary-rgb), 0.3);
+}
+
+.btn-3d-dark {
+    background: var(--sf-ink);
+    box-shadow: 0 -3px 0 rgba(0, 0, 0, 0.25) inset, 0 12px 24px rgba(var(--sf-ink-rgb), 0.3);
+}
+
+.btn-3d-dark:hover,
+.btn-3d-dark:focus-visible {
+    background: #16404C;
+}
+
+.site-header {
+    position: relative;
+    z-index: 20;
+    padding: 1.25rem 0 0;
+}
+
+.site-header .navbar {
+    padding: 0.7rem 0.9rem 0.7rem 1.4rem;
+    border-radius: 22px;
+    box-shadow: var(--sf-shadow-sm);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: baseline;
 }
 
 .brand-text {
-    font-size: 1.35rem;
-    font-weight: 800;
+    font-family: var(--sf-serif);
+    font-size: 1.75rem;
+    font-weight: 600;
     color: var(--sf-ink);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
+    line-height: 1;
 }
 
-    .brand-text span {
-        color: var(--sf-primary);
-    }
+.brand-text span {
+    color: var(--sf-primary);
+    font-style: italic;
+}
+
+.main-menu {
+    gap: 0.25rem;
+}
 
 .main-menu .nav-link {
     color: var(--sf-text);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 0.95rem;
-    padding: 0.5rem 1rem !important;
-    border-radius: 999px;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    padding: 0.55rem 1rem !important;
+    border-radius: 12px;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-    .main-menu .nav-link:hover {
-        color: var(--sf-ink);
-    }
+.main-menu .nav-link:hover {
+    color: var(--sf-ink);
+}
 
-    .main-menu .nav-link.active {
-        color: var(--sf-primary);
-        background: #fff;
-        box-shadow: var(--sf-shadow-sm);
-    }
+.main-menu .nav-link.active {
+    color: var(--sf-ink);
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(var(--sf-ink-rgb), 0.08);
+}
 
 .nav-actions {
     display: flex;
@@ -120,32 +170,13 @@ a {
 
 .currency-pill {
     border: 0;
-    background: #fff;
-    color: var(--sf-ink);
-    font-weight: 700;
-    font-size: 0.875rem;
-    padding: 0.5rem 0.9rem;
-    border-radius: 999px;
-    box-shadow: var(--sf-shadow-sm);
-}
-
-.account-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
     background: var(--sf-ink);
     color: #fff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    transition: background-color 0.2s ease;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
 }
-
-    .account-btn:hover {
-        background: var(--sf-primary);
-        color: #fff;
-    }
 
 .navbar-toggler {
     border: 0;
@@ -154,28 +185,33 @@ a {
     padding: 0.25rem 0.5rem;
 }
 
-    .navbar-toggler:focus {
-        box-shadow: none;
-    }
+.navbar-toggler:focus {
+    box-shadow: none;
+}
 
-/* ---------- Footer ---------- */
 .site-footer {
     background: var(--sf-ink);
     color: rgba(255, 255, 255, 0.7);
-    padding: 4rem 0 2rem;
+    padding: 4.5rem 0 2rem;
+    margin-top: 5rem;
+    border-radius: 40px 40px 0 0;
 }
 
 .footer-brand .brand-text {
     color: #fff;
+    font-size: 2rem;
 }
 
-    .footer-brand .brand-text span {
-        color: var(--sf-footer-accent);
-    }
+.footer-brand .brand-text span {
+    color: var(--sf-footer-accent);
+}
 
 .footer-text {
     margin: 1rem 0 0;
-    max-width: 30ch;
+    max-width: 32ch;
+    font-family: var(--sf-serif);
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .footer-links {
@@ -186,15 +222,15 @@ a {
     margin: 0;
 }
 
-    .footer-links a {
-        color: rgba(255, 255, 255, 0.8);
-        font-weight: 600;
-        transition: color 0.2s ease;
-    }
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
 
-        .footer-links a:hover {
-            color: #fff;
-        }
+.footer-links a:hover {
+    color: #fff;
+}
 
 .footer-bottom {
     display: flex;
@@ -213,75 +249,23 @@ a {
     gap: 0.5rem;
 }
 
-    .footer-social a {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.08);
-        color: #fff;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        transition: background-color 0.2s ease;
-    }
-
-        .footer-social a:hover {
-            background: var(--sf-primary);
-        }
-
-/* =========================================================
-   Responsive (ortak parçalar)
-   ========================================================= */
-
-/* Tablet ve mobil: açılır menü kart görünümünde */
-@media (max-width: 991.98px) {
-    .navbar-collapse {
-        background: #fff;
-        border-radius: var(--sf-radius);
-        box-shadow: var(--sf-shadow);
-        padding: 1rem;
-        margin-top: 1rem;
-    }
-
-    .main-menu .nav-link.active {
-        box-shadow: none;
-        background: var(--sf-primary-soft);
-    }
-
-    .nav-actions {
-        margin-top: 0.75rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid var(--sf-line);
-    }
+.footer-social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.2s var(--sf-ease);
 }
 
-/* Footer kolonları alt alta geçince linkler sola yaslanır */
-@media (max-width: 767.98px) {
-    .footer-links {
-        justify-content: flex-start;
-    }
+.footer-social a:hover {
+    background: var(--sf-primary);
+    transform: translateY(-2px);
 }
 
-@media (max-width: 575.98px) {
-    .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-
-/* Hareket azaltma tercihine saygı */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        transition: none !important;
-    }
-}
-
-/* =========================================================
-   Yükleniyor göstergesi (Aşama 6)
-   site.js arama, sayfa değiştirme, sıralama ve detay geçişlerinde açar.
-   ========================================================= */
 .page-loader {
     position: fixed;
     inset: 0;
@@ -290,22 +274,22 @@ a {
     align-items: center;
     justify-content: center;
     padding: 1rem;
-    background: rgba(243, 248, 247, 0.78);
-    backdrop-filter: blur(3px);
+    background: rgba(245, 241, 233, 0.75);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
 }
 
-    /* "hidden" özelliği varken görünmesin (display:flex onu ezmesin diye) */
-    .page-loader[hidden] {
-        display: none;
-    }
+.page-loader[hidden] {
+    display: none;
+}
 
 .page-loader-card {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.6rem;
-    min-width: 260px;
-    padding: 2rem 2.25rem;
+    min-width: 280px;
+    padding: 2.25rem 2.5rem;
     background: #fff;
     border-radius: var(--sf-radius-lg);
     box-shadow: var(--sf-shadow-lg);
@@ -321,21 +305,69 @@ a {
 
 .page-loader-card strong {
     color: var(--sf-ink);
-    font-size: 1.05rem;
+    font-family: var(--sf-serif);
+    font-weight: 400;
+    font-size: 1.35rem;
 }
 
 .page-loader-card small {
     color: var(--sf-muted);
 }
 
-/* Gönderilen butonun yükleniyor hali: tekrar tıklanamaz */
 .is-loading {
     pointer-events: none;
     opacity: 0.85;
 }
 
-    .is-loading .spinner-border {
-        width: 1rem;
-        height: 1rem;
-        border-width: 0.15em;
+.is-loading .spinner-border {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: #fff;
+        border-radius: var(--sf-radius);
+        box-shadow: var(--sf-shadow);
+        padding: 1rem;
+        margin-top: 0.9rem;
     }
+
+    .main-menu .nav-link.active {
+        box-shadow: none;
+        background: var(--sf-primary-soft);
+    }
+
+    .nav-actions {
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--sf-line);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .footer-links {
+        justify-content: flex-start;
+    }
+
+    .site-footer {
+        border-radius: 28px 28px 0 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
