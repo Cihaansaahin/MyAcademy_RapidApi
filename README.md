@@ -20,6 +20,7 @@ M&Y Yazılım Akademi .NET bootcamp'i kapsamındaki **"Vaka Çalışması: Booki
 
 ## Özellikler
 
+- **Özgün arayüz:** hazır tema yerine kendi tasarımım olan *Editoryal 3D*: krem zemin, Fraunces + Inter yazı tipleri, buzlu cam header, perspektifli fotoğraf kartları, yüzen fiyat ve puan kartları, coverflow galeri. Telefon, tablet ve masaüstüne uyumlu; hareket azaltma ayarına saygılı
 - **Arama formu:** şehir, giriş ve çıkış tarihi, yetişkin ve çocuk sayısı (çocuk yaşlarıyla), oda sayısı, para birimi (EUR, USD, TRY, GBP)
 - **Otel listesi:** fotoğraf, isim, yıldız, puan, değerlendirme sayısı, fiyat, vergi notu ve indirim; sıralama (önerilen, fiyat, puan, yıldız, merkeze yakınlık) ve sayfalama (sayfa başına 20 otel)
 - **Otel detayı:** adres, galeri, geniş açıklama, önemli bilgiler, popüler özellikler, şehir merkezine uzaklık, Google Haritalar linki ve konaklama fiyat özeti (konaklama + vergi = toplam)
@@ -32,7 +33,7 @@ M&Y Yazılım Akademi .NET bootcamp'i kapsamındaki **"Vaka Çalışması: Booki
 | Alan | Teknoloji |
 |---|---|
 | Uygulama | ASP.NET Core MVC, .NET 10, C# |
-| Arayüz | Razor View, partial view, Bootstrap 5.3, Bootstrap Icons, vanilla JavaScript |
+| Arayüz | Razor View, partial view, Bootstrap 5.3 (grid ve navbar), Bootstrap Icons, CSS 3D transform, vanilla JavaScript, Google Fonts (Fraunces, Inter) |
 | API istemcisi | Typed `HttpClient` (`IHttpClientFactory`), `System.Text.Json` |
 | Yapılandırma | Options pattern (`ValidateOnStart`), User Secrets |
 | Veri kaynağı | [Booking.com API – booking-com18](https://rapidapi.com/ntd119/api/booking-com18) (RapidAPI) |
